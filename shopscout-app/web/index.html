@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopfront Scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Shopfront Scout <span class="tag">cited brief for first-time owners</span></div>
+  <div class="actions">
+    <button id="copy" type="button" class="ghost" disabled>Copy brief</button>
+    <button id="recheck" type="button" class="ghost" disabled>Check again</button>
+  </div>
+</header>
+
+<main class="layout">
+  <form id="profile" class="form" autocomplete="off">
+    <h2>Your business</h2>
+    <label for="business_type">Business type</label>
+    <input id="business_type" name="business_type" value="restaurant">
+    <label for="cuisine">Cuisine or concept</label>
+    <input id="cuisine" name="cuisine">
+    <label for="address">Address or neighborhood</label>
+    <input id="address" name="address">
+    <div class="two">
+      <div><label for="seats">Seats</label><input id="seats" name="seats" type="number" min="0"></div>
+      <div><label for="serves_alcohol">Alcohol</label>
+        <select id="serves_alcohol" name="serves_alcohol">
+          <option value="none">None</option><option value="beer_wine">Beer and wine</option><option value="full">Full bar</option>
+        </select></div>
+    </div>
+    <label for="competitors">Competitors (one per line)</label>
+    <textarea id="competitors" name="competitors" rows="4"></textarea>
+    <label for="supplies">Key supplies (comma separated)</label>
+    <textarea id="supplies" name="supplies" rows="2"></textarea>
+    <label for="stage">Stage</label>
+    <select id="stage" name="stage">
+      <option value="exploring">Exploring</option><option value="pre_lease">Before signing a lease</option>
+      <option value="building_out">Building out</option><option value="open">Already open</option>
+    </select>
+    <button id="go" type="submit" class="primary">Build brief</button>
+    <p id="status" class="status" role="status"></p>
+  </form>
+
+  <section class="brief">
+    <div class="summary" id="summary">
+      <div><b id="s-fees">—</b><span>fees to open</span></div>
+      <div><b id="s-time">—</b><span>permit timeline</span></div>
+      <div><b id="s-prog">—</b><span>programs open</span></div>
+      <div><b id="s-alerts">—</b><span>supply alerts</span></div>
+      <div id="s-conf-wrap"><b id="s-conf">—</b><span>sources disagree</span></div>
+      <p id="s-first" class="first"></p>
+    </div>
+    <div class="cards">
+      <article class="card" id="card-money"><header><h3>Money available now</h3><span class="state">Waiting</span></header><div class="rows"></div></article>
+      <article class="card" id="card-compliance"><header><h3>What the city requires</h3><span class="state">Waiting</span></header><div class="rows"></div></article>
+      <article class="card" id="card-competitors"><header><h3>Competitor moves</h3><span class="state">Waiting</span></header><div class="rows"></div></article>
+      <article class="card" id="card-supply"><header><h3>Cost and supply alerts</h3><span class="state">Waiting</span></header><div class="rows"></div></article>
+    </div>
+    <p class="foot">Every line links to the page it came from. Educational research, not legal advice: confirm with the issuing agency.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

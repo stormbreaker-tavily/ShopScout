@@ -1,0 +1,10 @@
+{
+  "business_type": "restaurant",
+  "cuisine": "Indian (tandoor)",
+  "address": "Capitol Hill, Seattle, WA",
+  "seats": 60,
+  "serves_alcohol": "beer_wine",
+  "competitors": ["Annapurna Cafe Seattle", "Nirmal's Seattle", "Taste of India Seattle"],
+  "supplies": ["basmati rice", "ghee", "paneer", "chicken", "cooking oil"],
+  "stage": "pre_lease"
+}
