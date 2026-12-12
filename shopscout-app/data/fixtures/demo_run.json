@@ -1,0 +1,1187 @@
+[
+ {
+  "event": "section_started",
+  "data": {
+   "section": "compliance"
+  },
+  "t": 0.0
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "compliance",
+   "message": "Checking 16 official pages for 19 requirements\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "compliance",
+   "message": "Looking for rules specific to Indian (tandoor)\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "section_started",
+  "data": {
+   "section": "money"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "money",
+   "message": "Searching 4 grant and loan sources\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "section_started",
+  "data": {
+   "section": "competitors"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "competitors",
+   "message": "Looking up 3 competitors\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "section_started",
+  "data": {
+   "section": "supply"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "supply",
+   "message": "Checking prices and recalls for 5 supplies\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "competitors",
+   "message": "Reading Annapurna Cafe Seattle's menu\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "competitors",
+   "message": "Reading Nirmal's Seattle's menu\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "money",
+   "message": "Reading 19 pages for open programs\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "supply",
+   "message": "Reading 26 news and recall items\u2026"
+  },
+  "t": 0.01
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "competitors",
+   "finding": {
+    "id": "comp-annapurna-cafe-seattle",
+    "headline": "Annapurna Cafe: entr\u00e9es $14\u2013$21, Nepalese/Indian, 15% service fee added",
+    "detail": "Mid-priced Nepalese, Tibetan and Indian spot on Broadway with entr\u00e9es mostly $14\u2013$21, momos and samosas as best sellers, a daily dinner special section, and an automatic 15% service charge noted by diners.",
+    "sources": [
+     {
+      "url": "https://postmates.com/store/annapurna-cafe-seattle/6s6rTtqsQ4yUkihLZRuKXw",
+      "title": "Annapurna Cafe (Seattle) Menu Seattle \u2022 Order Annapurna Cafe (Seattle) Delivery Online \u2022 Postmates",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.grubhub.com/restaurant/annapurna-cafe-1833-broadway-seattle/2031624",
+      "title": "Annapurna Cafe - Seattle, WA",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.doordash.com/en/store/annapurna-cafe-seattle-36920",
+      "title": "Order Annapurna Cafe - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.yelp.com/biz/annapurna-cafe-seattle",
+      "title": "ANNAPURNA CAFE - Updated November 2026 - 1072 Reviews - 757 Photos - 1833 Broadway, Seattle, Washington - Indian - Restaurant Reviews - Phone Number - Menu - Yelp",
+      "date": "2026-12-12",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "name": "Annapurna Cafe",
+    "price_range": "$14\u2013$21 entr\u00e9es",
+    "items": [
+     "Chicken tikka masala $19",
+     "Lhasa curry $16",
+     "Palak paneer $16",
+     "Tensing momo (chicken dumplings) $11",
+     "Maharaja samosa $10",
+     "Annapurna curry $16+",
+     "Spicy lamb vindaloo $21",
+     "Dal bhat $14"
+    ],
+    "promos": [
+     "Daily dinner specials listed on menu"
+    ]
+   }
+  },
+  "t": 5.3
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "competitors",
+   "finding": {
+    "id": "comp-nirmal-s-seattle",
+    "headline": "Nirmal's: upscale Indian, entr\u00e9es about $23\u2013$36, $20 lunch thali",
+    "detail": "Nirmal's prices at the high end for Indian food, with most entr\u00e9es between $23 and $36 and premium dishes like a $60 Dungeness crab curry; a $20 lunch thali is its main value option and catering is offered with 48-hour notice (note: sources list the address as 106 Occidental Ave S, Pioneer Square, not Capitol Hill).",
+    "sources": [
+     {
+      "url": "https://menupages.com/nirmals/106-occidental-ave-s-seattle",
+      "title": "Nirmal's Menu - Seattle, WA Restaurant - Order Online",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.doordash.com/en/store/nirmals-seattle-125696",
+      "title": "Order Nirmal's - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.opentable.com/r/nirmals",
+      "title": "Nirmal's Restaurant - Seattle, WA - OpenTable",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.grubhub.com/restaurant/nirmals-106-occidental-ave-s-seattle/547474",
+      "title": "Nirmal's Delivery Menu | Order Online | 106 Occidental Ave S Seattle",
+      "date": "2026-12-12",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "name": "Nirmal's",
+    "price_range": "$23\u2013$36 entr\u00e9es (Dungeness crab curry $60)",
+    "items": [
+     "Chicken dum biryani $25",
+     "Goat dum biryani $29",
+     "Chicken patiala $31",
+     "Paneer Amritsari $24",
+     "Yellow daal $23",
+     "Bharwan simla mirch $31\u2013$33",
+     "Dungeness crab curry $60",
+     "Vada pav $18"
+    ],
+    "promos": [
+     "Online lunch: vegetable or meat thali (rotating curry, daal, dessert, rice, naan) $20",
+     "Catering menu available, order 48 hours ahead",
+     "DoorDash: $0 delivery fee on first order"
+    ]
+   }
+  },
+  "t": 5.3
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "money",
+   "finding": {
+    "id": "money-back-to-business-program-grants-for-vandalism-repair-and-pre",
+    "headline": "Back to Business Program: grants for vandalism repair and prevention",
+    "detail": "City of Seattle grants to cover costs of repairing and preventing vandalism and property damage. Open through December 2026 or until funds run out.",
+    "sources": [
+     {
+      "url": "https://bottomline.seattle.gov/2026/06/10/back-to-business-program-expanded-with-increase-to-grant-amounts",
+      "title": "Back to Business Program expands with increase to grant amounts - Bottom Line",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "deadline_soon",
+     "new"
+    ],
+    "amount": null,
+    "deadline": "2026-12-31",
+    "status": "open",
+    "who": "Seattle small businesses with property damage"
+   }
+  },
+  "t": 7.19
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "money",
+   "finding": {
+    "id": "money-sba-microloans-up-to-50-000-for-equipment-and-working-capita",
+    "headline": "SBA Microloans: up to $50,000 for equipment and working capital",
+    "detail": "Short-term loans through nonprofit intermediary lenders for working capital, inventory, furniture, fixtures and equipment. Apply via an SBA microlender.",
+    "sources": [
+     {
+      "url": "https://www.sba.gov/sba-lenders",
+      "title": "SBA lender resources: Partnering with SBA loan programs -Small Business Administration",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "new"
+    ],
+    "amount": "up to $50,000",
+    "deadline": null,
+    "status": "rolling",
+    "who": "Small businesses"
+   }
+  },
+  "t": 7.19
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "money",
+   "finding": {
+    "id": "money-sba-backed-loans-through-seattle-area-approved-lenders",
+    "headline": "SBA-backed loans through Seattle-area approved lenders",
+    "detail": "Multiple SBA-backed loan programs for starting, expanding or buying assets, offered through approved lenders. See the Seattle lender list to find one.",
+    "sources": [
+     {
+      "url": "https://www.business.wa.gov/site/alias__business/928/loans-and-grants.aspx",
+      "title": "Business Loans and Grants for Washington state Businesses",
+      "date": "2026-12-12",
+      "is_official": true
+     },
+     {
+      "url": "https://legacy.sba.gov/document/support-seattle-lender-list",
+      "title": "Seattle Lender List | U.S. Small Business Administration",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "new"
+    ],
+    "amount": null,
+    "deadline": null,
+    "status": "rolling",
+    "who": "Washington small businesses"
+   }
+  },
+  "t": 7.19
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "money",
+   "finding": {
+    "id": "money-seattle-king-county-wdc-small-business-grants-to-launch-or-g",
+    "headline": "Seattle-King County WDC small business grants to launch or grow",
+    "detail": "New round of grants with WA Commerce to help launch, stabilize or grow businesses, distributed via Seattle Latino Metropolitan Chamber and Tabor 100.",
+    "sources": [
+     {
+      "url": "http://business.wa.gov/site/alias__business/928/loans-and-grants.aspx",
+      "title": "Business Loans and Grants for Washington state Businesses",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "new"
+    ],
+    "amount": null,
+    "deadline": null,
+    "status": "open",
+    "who": "King County businesses, esp. underserved"
+   }
+  },
+  "t": 7.19
+ },
+ {
+  "event": "section_done",
+  "data": {
+   "section": "money",
+   "stats": {
+    "queries_run": 4,
+    "sources_read": 19,
+    "errors": [],
+    "partial": false,
+    "count": 4
+   }
+  },
+  "t": 7.19
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "sdci-coaching",
+    "headline": "Get free SDCI permit coaching before you sign a lease",
+    "detail": "The city's small business permit facilitation reviews a site's change of use, hood and grease needs before you commit. Assisted projects get permits 57% faster. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://buildingconnections.seattle.gov/2025/04/01/small-business-support-with-dedicated-permit-services",
+      "title": "Seattle Dept. of Construction & Inspections",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "before_lease",
+    "agency": "Seattle Dept. of Construction & Inspections",
+    "fee_usd": null,
+    "fee_note": "Free for qualifying small businesses",
+    "time_estimate": "Before signing"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "zoning-mup",
+    "headline": "Check zoning; a Master Use Permit can add 5\u20137 months",
+    "detail": "If the space needs a conditional use, the Master Use Permit must be approved before construction permits. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits",
+      "title": "SDCI",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "before_lease",
+    "agency": "SDCI",
+    "fee_usd": null,
+    "fee_note": "$3,700\u2013$5,000 only if conditional use is needed; coaching free or $125",
+    "time_estimate": "5\u20137 months if needed"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "kc-presubmittal",
+    "headline": "Book a pre-submittal meeting with King County Food Protection",
+    "detail": "The city highly recommends it so your health plan review submission is complete the first time. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits",
+      "title": "Public Health \u2013 Seattle & King County",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "before_lease",
+    "agency": "Public Health \u2013 Seattle & King County",
+    "fee_usd": null,
+    "fee_note": "Free",
+    "time_estimate": "Before plan review"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "wa-business-license",
+    "headline": "Washington business license and UBI number: $50",
+    "detail": "Apply through the Department of Revenue Business Licensing Service. This also registers sales tax; tick 'hiring' to open L&I and ESD accounts. Trade names are $5 each. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://dor.wa.gov/open-business/apply-business-license/variable-business-license-processing-fees",
+      "title": "WA Department of Revenue",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "register",
+    "agency": "WA Department of Revenue",
+    "fee_usd": 50.0,
+    "fee_note": "+$5 per trade name",
+    "time_estimate": "Days"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "seattle-bltc",
+    "headline": "Seattle business license tax certificate: $73 for 2026",
+    "detail": "Required for every business in Seattle. Half fee if you open July 1 or later; +$10 per branch; expires December 31. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/documents/Departments/CityFinance/Business%20Licenses/BLTC%20Application%20Packet-2026%20rate.pdf",
+      "title": "City of Seattle Finance",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "register",
+    "agency": "City of Seattle Finance",
+    "fee_usd": 73.0,
+    "fee_note": "Half if opening July 1 or later",
+    "time_estimate": "Days"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "kc-plan-review",
+    "headline": "Health plan review: $756 base for a remodel ($1,008 new build)",
+    "detail": "Required before any construction. Remodel is a 3-hour base of $756, new construction a 4-hour base of $1,008, then $252 per hour. Initial review can take 8\u201310 weeks. Confirmed on the official page today. Official sources disagree: the City of Seattle's permit guide still lists $444\u2013$888, but King County's 2026 fee schedule charges $756 (remodel) or $1,008 (new build) plus $252/hr. Budget from the county figure.",
+    "sources": [
+     {
+      "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&hash=95431ACD5356F5C13071CCBC053B54A8",
+      "title": "Public Health \u2013 Seattle & King County",
+      "date": "2026-12-12",
+      "is_official": true
+     },
+     {
+      "url": "https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits",
+      "title": "Seattle OED permits guide",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "conflict"
+    ],
+    "stage": "health",
+    "agency": "Public Health \u2013 Seattle & King County",
+    "fee_usd": 756.0,
+    "fee_note": "+$252/hr after the base hours",
+    "time_estimate": "8\u201310 weeks"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "kc-annual-permit",
+    "headline": "Annual food service permit (Risk 3): $1,134 for 51\u2013150 seats",
+    "detail": "Fee depends on seats and menu risk. A cooked menu with cooling and reheating is most likely Risk 3; King County sets the category. Permit year runs April 1 to March 31, prorated in year one. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&hash=95431ACD5356F5C13071CCBC053B54A8",
+      "title": "Public Health \u2013 Seattle & King County",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "health",
+    "agency": "Public Health \u2013 Seattle & King County",
+    "fee_usd": 1134.0,
+    "fee_note": "Assumes Risk 3; late fees 10\u201330%",
+    "time_estimate": "Issued after pre-op inspection"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "kc-preop",
+    "headline": "Pre-operational health inspection: book at least a week ahead",
+    "detail": "After the application to operate, schedule the pre-operational inspection with your plans examiner. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/permanent-food-business-permit",
+      "title": "Public Health \u2013 Seattle & King County",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "health",
+    "agency": "Public Health \u2013 Seattle & King County",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": "Book \u22651 week ahead"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "food-worker-card",
+    "headline": "Food Worker Card for every food worker: $10 each",
+    "detail": "Every worker handling unpackaged food needs a Washington Food Worker Card. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-worker-cards/food-worker-card",
+      "title": "Public Health \u2013 Seattle & King County",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "health",
+    "agency": "Public Health \u2013 Seattle & King County",
+    "fee_usd": null,
+    "fee_note": "$10 per worker",
+    "time_estimate": "Online, same day"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "sdci-construction",
+    "headline": "SDCI construction permit (plus change of use if needed)",
+    "detail": "Minor alterations can issue in about 24 hours; remodels take 5\u20138 weeks. Work over $75,000 needs a licensed architect or engineer. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits",
+      "title": "SDCI",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "build_out",
+    "agency": "SDCI",
+    "fee_usd": null,
+    "fee_note": "Based on project value",
+    "time_estimate": "24 hours to 8 weeks"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "sdci-hood",
+    "headline": "Mechanical permit with the Commercial Kitchen Hood Worksheet",
+    "detail": "Type I hood required. A charcoal (solid-fuel) tandoor needs its own separate exhaust system and can't share the main hood duct. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/documents/Departments/SDCI/Forms/CommKitchenHoodWorksheet.pdf",
+      "title": "SDCI",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "build_out",
+    "agency": "SDCI",
+    "fee_usd": null,
+    "fee_note": "Part of the drawing set",
+    "time_estimate": "With construction permit"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "sfd-hood-inspection",
+    "headline": "Seattle Fire hood suppression inspection: $426",
+    "detail": "Pre-engineered kitchen hood suppression system inspection; a K-class extinguisher must be mounted near the hood. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/fire/business-services/construction-inspections",
+      "title": "Seattle Fire Department",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "build_out",
+    "agency": "Seattle Fire Department",
+    "fee_usd": 426.0,
+    "fee_note": null,
+    "time_estimate": "Before opening"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "spu-fog",
+    "headline": "Grease interceptor required; fines of $250\u2013$5,000",
+    "detail": "Any commercial kitchen with a King County food permit must install and maintain a grease interceptor and clean it at 25% full. Suspended units need FOG Program approval first. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/utilities/protecting-our-environment/sustainability-tips/fats-oils-and-grease-(fog)/fog-commercial-kitchens",
+      "title": "Seattle Public Utilities",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "build_out",
+    "agency": "Seattle Public Utilities",
+    "fee_usd": null,
+    "fee_note": "Penalties $250\u2013$5,000",
+    "time_estimate": "Approve before install"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "sdci-sign",
+    "headline": "Sign or awning permit: $193.20 for the first 32 sq ft",
+    "detail": "Needed for any sign over 5 square feet or that's lit. Usually issued in about a week. Fee not found on page today; check the source.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/sdci/permits/permits-we-issue-(a-z)/sign-awning-and-billboard-permit",
+      "title": "SDCI",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "build_out",
+    "agency": "SDCI",
+    "fee_usd": 193.2,
+    "fee_note": "+$31.45 per extra 10 sq ft",
+    "time_estimate": "~1 week"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "cuisine-0",
+    "headline": "Charcoal or wood tandoors need a Type I hood with its own exhaust system",
+    "detail": "Seattle's Mechanical Code treats all solid-fuel appliances as extra-heavy-duty cooking appliances that require a Type I (grease and smoke) hood. The SDCI Commercial Kitchen Hood worksheet also says that a hood serving solid-fuel cooking equipment must have a separate exhaust system (SMC 507.2.2 and 506.3.5). The system must pass a performance test before final approval. That test covers exhaust airflow, makeup air, and capture and containment, and the permit holder must furnish the test equipment.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter5.pdf",
+      "title": "",
+      "date": "2026-12-12",
+      "is_official": true
+     },
+     {
+      "url": "https://www.seattle.gov/documents/Departments/SDCI/Forms/CommKitchenHoodWorksheet.pdf",
+      "title": "",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "stage": "build_out",
+    "agency": "Seattle Department of Construction and Inspections (SDCI)",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": null
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "cuisine-1",
+    "headline": "Open-flame charcoal or wood cooking at events needs a Fire Dept permit",
+    "detail": "For special events, Seattle requires a Seattle Fire Department permit for cooking that uses propane or open flame such as charcoal or wood. Fire extinguishers are required for all cooking operations, even where no permit is needed. Charcoal or wood cooking requires an extinguisher with a minimum UL rating of 2A 20BC. Deep-fat frying also requires a Class K extinguisher. This source covers special-event food service only, so confirm with the Seattle Fire Department how these rules apply to your restaurant.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/special-events/permits/food-service",
+      "title": "",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "stage": "build_out",
+    "agency": "Seattle Fire Department",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": null
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "wslcb-beer-wine",
+    "headline": "Beer and wine restaurant license: $600 a year",
+    "detail": "An endorsement on your state business license ($300 beer, $300 wine). Minimum food service is required; spirits would be $2,200\u2013$2,700. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://lcb.wa.gov/licensing/retail_liquor_and_endorsement_description_and_fees_info",
+      "title": "WA State Liquor and Cannabis Board",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "alcohol",
+    "agency": "WA State Liquor and Cannabis Board",
+    "fee_usd": 600.0,
+    "fee_note": "Annual",
+    "time_estimate": "60\u201390 days"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "wslcb-timeline",
+    "headline": "File the liquor application about 90 days before opening",
+    "detail": "Retail licenses usually take 60\u201390 days; the local authority has 20 days to object and a public notice is posted for 14 days. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "http://lcb.wa.gov/licensing/applicant-faqs",
+      "title": "WA State Liquor and Cannabis Board",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "alcohol",
+    "agency": "WA State Liquor and Cannabis Board",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": "60\u201390 days"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "ols-min-wage",
+    "headline": "Seattle minimum wage: $21.30/hr in 2026, $22.14 in 2027",
+    "detail": "Applies to every employer regardless of size; tips and medical benefits don't count toward it. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/laborstandards/ordinances/minimum-wage",
+      "title": "Seattle Office of Labor Standards",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "hiring",
+    "agency": "Seattle Office of Labor Standards",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": "From first hire"
+   }
+  },
+  "t": 8.97
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "ols-psst",
+    "headline": "Paid Sick and Safe Time: 1 hour per 40 worked",
+    "detail": "For employers with 1\u201349 full-time equivalents; post the annual workplace poster. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://www.seattle.gov/laborstandards/ordinances/paid-sick-and-safe-time",
+      "title": "Seattle Office of Labor Standards",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "hiring",
+    "agency": "Seattle Office of Labor Standards",
+    "fee_usd": null,
+    "fee_note": null,
+    "time_estimate": "From first hire"
+   }
+  },
+  "t": 8.98
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "compliance",
+   "finding": {
+    "id": "lni-esd-pfml",
+    "headline": "Open L&I workers' comp, ESD unemployment and PFML accounts",
+    "detail": "Opened through the state business license by ticking 'hiring'. Paid Family and Medical Leave premium is 1.13% of wages in 2026. Confirmed on the official page today.",
+    "sources": [
+     {
+      "url": "https://lni.wa.gov/insurance/insurance-requirements/how-to-get-a-workers-compensation-account",
+      "title": "WA L&I / ESD",
+      "date": "2026-12-12",
+      "is_official": true
+     }
+    ],
+    "flags": [],
+    "stage": "hiring",
+    "agency": "WA L&I / ESD",
+    "fee_usd": null,
+    "fee_note": "Quarterly premiums",
+    "time_estimate": "~1 week"
+   }
+  },
+  "t": 8.98
+ },
+ {
+  "event": "section_done",
+  "data": {
+   "section": "compliance",
+   "stats": {
+    "queries_run": 3,
+    "sources_read": 16,
+    "errors": [],
+    "partial": false,
+    "count": 21
+   }
+  },
+  "t": 8.98
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "supply",
+   "finding": {
+    "id": "supply-basmati-rice",
+    "headline": "Basmati rice: Indian prices firm slightly, up ~1.5% this week",
+    "detail": "Basmati paddy in north India rose about 1.5% on the week; 1121 steam near \u20b997/kg nationally, \u20b9113/kg in Delhi.",
+    "sources": [
+     {
+      "url": "https://www.pingb2b.com/market-updates/2026-12-08-rice-prices-india",
+      "title": "Rice prices in India this week: 8 December 2026",
+      "date": "2026-12-08",
+      "is_official": false
+     },
+     {
+      "url": "https://commodity-board.com/rice-prices-hold-firm-in-india-as-basmati-supply-tightens",
+      "title": "Rice Prices Hold Firm in India as Basmati Supply Tightens",
+      "date": "2026-12-10",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "item": "basmati rice",
+    "kind": "price_spike",
+    "severity": "low"
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "supply",
+   "finding": {
+    "id": "supply-ghee",
+    "headline": "Ghee: severe dairy fat shortage in India, prices rising",
+    "detail": "Indian butter ex-factory prices up 54% since Oct 2023; a 1 kg ghee pack rose \u20b950 to \u20b9680 from 4 Dec.",
+    "sources": [
+     {
+      "url": "https://www.zyotwdhon.com/en/news/india-dairy-butter-prices-shortage-ghee-fat-deficit-2p6j",
+      "title": "Indian Dairy Sector Faces Severe Fat Shortage as Domestic Butter Prices Surge 54%",
+      "date": "2026-12-07",
+      "is_official": false
+     },
+     {
+      "url": "https://www.facebook.com/groups/1697791520699812/posts/2613800985765523",
+      "title": "Balinee Milk Producer Company Limited ghee price update: \u20b9680/kg ...",
+      "date": "2026-12-12",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "item": "ghee",
+    "kind": "shortage",
+    "severity": "high"
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "supply",
+   "finding": {
+    "id": "supply-paneer",
+    "headline": "Paneer: dairy shortages in India lead to rationing",
+    "detail": "Retailers in India are rationing paneer, butter, ghee and cream amid lower milk output; Amul says disruptions are local.",
+    "sources": [
+     {
+      "url": "https://www.instagram.com/p/DgrQ9C5F-uq",
+      "title": "The Economic Times on Instagram: Butter, ghee, cream and paneer are being rationed across Indian states",
+      "date": "2026-12-08",
+      "is_official": false
+     },
+     {
+      "url": "https://www.nationalheraldindia.com/national/amul-denies-dairy-shortage-cites-local-supply-disruptions",
+      "title": "Amul denies dairy shortage, cites local supply disruptions",
+      "date": "2026-12-08",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "item": "paneer",
+    "kind": "shortage",
+    "severity": "medium"
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "supply",
+   "finding": {
+    "id": "supply-chicken",
+    "headline": "Chicken: no major US price or recall news this month",
+    "detail": "Prediction markets expect December US wholesale boneless breast above 110 cents/lb; no recent chicken recall in sources.",
+    "sources": [
+     {
+      "url": "https://kalshi.com/markets/kxchickenbreastm/us-wholesale-boneless-chicken-breast-price/kxchickenbreastm-26dec",
+      "title": "Average U.S. wholesale boneless chicken breast price in December 2026 Odds & Predictions",
+      "date": "2026-12-10",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "item": "chicken",
+    "kind": "no_change",
+    "severity": "low"
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "supply",
+   "finding": {
+    "id": "supply-cooking-oil",
+    "headline": "Cooking oil: no major price or recall news this month",
+    "detail": "Sources found mostly covered crude oil, not cooking oil; no US cooking oil price data provided.",
+    "sources": [
+     {
+      "url": "https://www.instagram.com/p/DgMjhLRpA6G",
+      "title": "From \u20b970 to \u20b9200+ Per Litre: The Rising Cost of Everyday Essentials! ...",
+      "date": "2026-12-12",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "item": "cooking oil",
+    "kind": "no_change",
+    "severity": "low"
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "section_done",
+  "data": {
+   "section": "supply",
+   "stats": {
+    "queries_run": 6,
+    "sources_read": 26,
+    "errors": [],
+    "partial": false,
+    "count": 5
+   }
+  },
+  "t": 10.53
+ },
+ {
+  "event": "progress",
+  "data": {
+   "section": "competitors",
+   "message": "Reading Taste of India Seattle's menu\u2026"
+  },
+  "t": 15.01
+ },
+ {
+  "event": "finding",
+  "data": {
+   "section": "competitors",
+   "finding": {
+    "id": "comp-taste-of-india-seattle",
+    "headline": "Taste of India: dine-in entr\u00e9es ~$12\u2013$18, delivery prices run $19\u2013$24",
+    "detail": "A long-running, highly rated Roosevelt Way NE spot (5517 Roosevelt Way NE, listed as University Heights/Tangletown rather than Capitol Hill) with bottomless chai; delivery-app prices run several dollars above its dine-in menu.",
+    "sources": [
+     {
+      "url": "https://menutoeat.com/tasteofindia",
+      "title": "Taste of India Menu, Prices & Photos - Seattle, WA",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.opentable.com/r/taste-of-india-seattle",
+      "title": "Taste of India - Seattle, WA on OpenTable",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.doordash.com/store/taste-of-india-seattle-36763?msockid=27fff5c9c8fa6e6434cbe325c95d6f0e",
+      "title": "Order Taste of India - Seattle, WA Menu Delivery [Menu & Prices] | Seattle - DoorDash",
+      "date": "2026-12-12",
+      "is_official": false
+     },
+     {
+      "url": "https://www.ubereats.com/store/taste-of-india-seattle/sG3KUFpYSDS2BcM_6ZTl9A",
+      "title": "Order Taste of India (Seattle) - Menu & Prices - Uber Eats",
+      "date": "2026-12-12",
+      "is_official": false
+     }
+    ],
+    "flags": [
+     "changed"
+    ],
+    "name": "Taste of India",
+    "price_range": "$12\u2013$18 entr\u00e9es dine-in ($19\u2013$24 on delivery apps)",
+    "items": [
+     "Tandoori Chicken $17.99",
+     "Tandoori Paneer $15.99",
+     "Okra Masala $11.99\u2013$14.99",
+     "Butter Massala $20.99 (delivery)",
+     "Tikka Masala $20.99 (delivery)",
+     "Palak Massala (Saag) $18.99 (delivery)",
+     "Chili Chicken $23.99 (delivery)",
+     "Samosa $5.99\u2013$6.99"
+    ],
+    "promos": [
+     "Bottomless chai tea service",
+     "$0 delivery fee on first DoorDash order"
+    ]
+   }
+  },
+  "t": 19.81
+ },
+ {
+  "event": "section_done",
+  "data": {
+   "section": "competitors",
+   "stats": {
+    "queries_run": 4,
+    "sources_read": 15,
+    "errors": [
+     "Taste of India Seattle: map failed (TimeoutError)"
+    ],
+    "partial": false,
+    "count": 3
+   }
+  },
+  "t": 19.81
+ },
+ {
+  "event": "summary",
+  "data": {
+   "summary": {
+    "fees_to_open_usd": 3232.2,
+    "permit_timeline": "3\u20136 months",
+    "open_programs": 4,
+    "alerts": 3,
+    "conflicts": 1,
+    "first_step": "Get free SDCI permit coaching before you sign a lease"
+   }
+  },
+  "t": 19.81
+ },
+ {
+  "event": "done",
+  "data": {
+   "brief_id": "4a2a53862c44"
+  },
+  "t": 19.81
+ }
+]
