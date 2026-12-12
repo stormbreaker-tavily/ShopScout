@@ -1,0 +1,100 @@
+{
+  "_note": "Hand-curated opening steps for Seattle food businesses (demo). Each URL was checked to load on 2026-12-12. Claude only picks tags; it never adds steps.",
+  "links_checked": "2026-12-12",
+  "tags": {
+    "food_service": "Sells prepared food or drinks from a fixed location in Seattle (restaurant, cafe, bakery, bar with food). Not food trucks, catering-only or home kitchens.",
+    "cooking_hood": "Cooking that makes grease or smoke: fryer, grill, wok, range, charbroiler, pizza oven, tandoor.",
+    "beer_wine": "Serves beer and/or wine, but not spirits.",
+    "spirits": "Serves spirits or cocktails.",
+    "electrical_work": "A build-out, renovation or new kitchen equipment that needs new electrical circuits."
+  },
+  "steps": [
+    {
+      "id": "entity",
+      "title": "Register your LLC or corporation",
+      "agency": "WA Secretary of State",
+      "url": "https://ccfs.sos.wa.gov/",
+      "tags": ["food_service"]
+    },
+    {
+      "id": "state_license",
+      "title": "Get a Washington business license and UBI number",
+      "agency": "WA Department of Revenue",
+      "url": "https://dor.wa.gov/open-business/apply-business-license",
+      "tags": ["food_service"]
+    },
+    {
+      "id": "city_license",
+      "title": "Get a Seattle business license tax certificate",
+      "agency": "City of Seattle, Finance",
+      "url": "https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-licenses",
+      "tags": ["food_service"]
+    },
+    {
+      "id": "food_permit",
+      "title": "Pass plan review and get a King County food business permit",
+      "agency": "Public Health – Seattle & King County",
+      "url": "https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/permanent-food-business-permit",
+      "tags": ["food_service"],
+      "partner": {"type": "supplier", "label": "Food supplier", "why": "Supplies your kitchen"}
+    },
+    {
+      "id": "worker_cards",
+      "title": "Food worker cards for your staff",
+      "agency": "WA Department of Health",
+      "url": "https://doh.wa.gov/community-and-environment/food/food-worker-and-industry/food-worker-card",
+      "tags": ["food_service"]
+    },
+    {
+      "id": "workers_comp",
+      "title": "Open a workers' compensation account for employees",
+      "agency": "WA Department of Labor & Industries",
+      "url": "https://lni.wa.gov/insurance/insurance-requirements/how-to-get-a-workers-compensation-account",
+      "tags": ["food_service"]
+    },
+    {
+      "id": "mechanical",
+      "title": "Mechanical permit for the kitchen hood and exhaust",
+      "agency": "Seattle Dept. of Construction & Inspections",
+      "url": "https://www.seattle.gov/sdci/permits/permits-we-issue-(a-z)/mechanical-permit",
+      "tags": ["cooking_hood"],
+      "partner": {"type": "contractor", "label": "Mechanical contractor", "why": "Installs the hood and exhaust"}
+    },
+    {
+      "id": "hood_fire",
+      "title": "Fire Department inspection and acceptance test of the new range hood",
+      "agency": "Seattle Fire Department",
+      "url": "https://www.seattle.gov/fire/business-services/construction-inspections",
+      "tags": ["cooking_hood"]
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical permit for new kitchen circuits",
+      "agency": "Seattle Dept. of Construction & Inspections",
+      "url": "https://www.seattle.gov/sdci/permits/permits-we-issue-(a-z)/electrical-permit",
+      "tags": ["electrical_work"],
+      "partner": {"type": "contractor", "label": "Electrician", "why": "Wires new kitchen equipment"}
+    },
+    {
+      "id": "liquor_beer_wine",
+      "title": "Liquor license: Beer/Wine Restaurant",
+      "agency": "WA Liquor and Cannabis Board",
+      "url": "https://lcb.wa.gov/licensing/retail_liquor_and_endorsement_description_and_fees_info",
+      "tags": ["beer_wine"],
+      "skip_if": ["spirits"],
+      "partner": {"type": "distributor", "label": "Beer and wine distributor", "why": "Sells you beer and wine"}
+    },
+    {
+      "id": "liquor_spirits",
+      "title": "Liquor license: Spirits/Beer/Wine Restaurant",
+      "agency": "WA Liquor and Cannabis Board",
+      "url": "https://lcb.wa.gov/licensing/retail_liquor_and_endorsement_description_and_fees_info",
+      "tags": ["spirits"],
+      "partner": {"type": "distributor", "label": "Liquor distributor", "why": "Sells you alcohol"}
+    }
+  ],
+  "partners_without_step": [
+    {"type": "landlord", "label": "Landlord", "why": "Owns the space you lease", "tags": ["food_service"]}
+  ],
+  "checkable_partner_types": ["contractor", "supplier"]
+}

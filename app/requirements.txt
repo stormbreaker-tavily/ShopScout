@@ -1,0 +1,7 @@
+# Used by Streamlit Community Cloud (it reads the requirements file next to the entrypoint).
+streamlit>=1.40
+anthropic>=0.49.0
+tavily-python>=0.7.0
+requests>=2.31
+pydantic>=2.7
+python-dotenv>=1.2.2
