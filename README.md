@@ -1,13 +1,46 @@
 # ShopScout
 
-Seattle small business owners get the research big chains pay whole teams for. Enter your business type, address, main competitors and key supplies, and ShopScout returns one cited brief, built from live Tavily search and extraction:
+**From café idea to open doors.** Live, cited research for first-time Seattle small business owners, built on Claude + Tavily.
 
-1. **Money available now:** open grants, loans and city programs, with deadlines, from official sources.
-2. **What competitors changed:** new menu items, prices and promotions read from their websites.
-3. **Cost and supply alerts:** recent price spikes, shortages and recalls for your key ingredients or materials.
-4. **What the city requires:** licenses, permits and inspections, each linked to the official .gov page.
+Big chains have research teams. A first-time café owner has a weekend. ShopScout gives them one cited brief, from live Tavily search and extraction, in two steps:
 
-Every line carries a source and date.
+**① Plan it: is this a good idea?**
+- What it costs and what you can earn
+- Who you're up against in your neighborhood (local competitors, prices, the gap you could fill)
+- Where to open (neighborhoods side by side)
+- Money available now (grants, loans and city programs, with deadlines)
+- Who you'll work with (roaster, equipment, contractor, broker, insurance, accountant)
+
+**② Open it: who to hire and what to file**
+- Find vendors (pick a type or search), each with a one-click background check
+- Background check (KYC): registration, complaints, lawsuits, website claims, with an identity check when several businesses share a name
+- Your opening checklist from official city, county and state pages, flagging when official sources disagree on a fee
+
+Every line links to its source. If a source doesn't say it, ShopScout doesn't either.
+
+## Run it
+
+```bash
+uv sync
+cp .env.example .env    # paste ANTHROPIC_API_KEY and TAVILY_API_KEY
+uv run streamlit run app/app.py
+```
+
+## Why not Homebase or ApronPrep?
+
+They answer one question: which permits do I need. ShopScout answers the whole journey (money, competition, vendors, compliance), checks fees against official pages, and flags when the city's own sources disagree. See [`docs/competitor-analysis.html`](docs/competitor-analysis.html).
+
+## How it uses Tavily
+
+| Feature | Tavily |
+|---|---|
+| Checklist, money, rules | `search` with `include_domains` (.gov) + `extract` |
+| Competition, neighborhoods | `search` with `time_range` + `extract` |
+| Background check | `search` with `exact_match` + `extract` of the partner's own site |
+| Find vendors | `search` + `extract`, then Claude names only businesses in the sources |
+
+
+---
 
 *The rest of this README is the original Tavily starter docs.*
 
