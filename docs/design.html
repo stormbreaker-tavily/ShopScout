@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopfront Scout design doc</title>
+<meta name="claude:search" content="A design doc for a hackathon app that builds a cited four-part brief for someone opening a small business, using live web search and an AI model. It opens with the one-line idea and the demo story, then a sketch of the screen, the architecture, how each section works, the data contract, and the build plan for parallel agents. Like a product spec or technical design document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--soft:light-dark(#eef1f4,#1c2024);--line:light-dark(#b9c1c8,#363d44);--mute:light-dark(#4a535b,#a9b2ba);--red:light-dark(#e8251a,#ff5a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:12px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.meta{color:var(--mute);font-size:14px;margin-bottom:16px}
+.small{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+nav.band{padding-block:10px;background:var(--ink);position:sticky;top:0;z-index:5}
+nav .scroll{display:flex;gap:20px;white-space:nowrap;font-size:14px;font-weight:500}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:10px 0}
+@media(max-width:900px){nav.band{position:static}}
+.hero{background:var(--panel)}
+.hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,40px);margin-top:22px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.readout{background:var(--ink);color:var(--bg);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.readout .k{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.readout .k em{font-style:normal;color:var(--red)}
+.readout ol{margin:0;padding-left:20px}
+.readout li{margin-bottom:6px}
+.strips{display:grid;gap:8px;align-content:start}
+.strip{background:var(--bg);padding:14px 18px;display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px}
+.strip b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;line-height:1.25;margin-bottom:3px}
+.strip span{font-size:15px;color:var(--mute)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);margin-top:5px}
+.alt{background:var(--soft)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .small{color:inherit;opacity:.8}
+
+/* mock screen */
+.mock{border:2px solid var(--ink);background:var(--bg);margin-top:16px}
+.mbar{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);padding:10px 16px;font-family:"Inter Tight",sans-serif;font-weight:700}
+.mbar span{border:1.5px solid var(--bg);padding:4px 10px;font:500 13px Inter,sans-serif}
+.mbody{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+@media(max-width:700px){.mbody{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--soft);padding:14px;display:grid;gap:8px;align-content:start;font-size:14px}
+.form label{font-size:13px;color:var(--mute);font-weight:600}
+.form div.f{background:var(--bg);border:1px solid var(--line);padding:6px 8px;font-size:14px}
+.form .go{background:var(--red);color:#fff;text-align:center;padding:10px;font-weight:600;margin-top:4px}
+.right{padding:14px;display:grid;gap:12px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--panel);padding:12px 14px;font-size:14px}
+.sum b{font-family:"Inter Tight",sans-serif;font-size:20px;display:block}
+.sum .c b{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.mc{border:1px solid var(--line);padding:12px}
+.mc h3{font-size:16px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.chip{font-size:13px;color:var(--mute);border:1px solid var(--line);padding:0 6px;white-space:nowrap}
+.flag{font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:0 6px;white-space:nowrap}
+.flag.k{background:var(--ink);color:var(--bg)}
+.loading{font-size:14px;color:var(--mute);font-style:italic}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:18px 0}
+.fs{border-top:6px solid var(--ink);padding:12px 14px 12px 0}
+.fs:nth-child(2){border-color:var(--red)}
+.fs b{font-family:"Inter Tight",sans-serif;font-size:18px;display:block}
+.fs span{font-size:14px;color:var(--mute)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.box{background:var(--bg);border:2px solid var(--ink);padding:16px}
+.box.hot{border-color:var(--red)}
+.box ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.box code{font-size:14px}
+
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+.t th,.t td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-family:"Inter Tight",sans-serif;font-size:14px;color:var(--mute)}
+pre{overflow-x:auto;background:var(--soft);padding:14px;font-size:13.5px;line-height:1.5}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.5vw,32px)}
+
+/* timeline */
+.tl{display:grid;gap:8px;margin-top:14px}
+.ph{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:15px}
+.ph .bar{height:26px;background:var(--soft)}
+.ph .bar i{display:block;height:100%;background:var(--ink)}
+.ph.p1 .bar i{background:var(--red)}
+.ph .v{text-align:right;font-weight:600}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr) 6em}.ph .bar{grid-column:1/-1;grid-row:2}}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.ag{background:var(--bg);padding:14px;border-left:6px solid var(--ink)}
+.ag.crit{border-color:var(--red)}
+.ag b{font-family:"Inter Tight",sans-serif;font-size:17px;display:block}
+.ag span{font-size:14px;color:var(--mute)}
+.ag .done{display:block;margin-top:6px;font-size:14px;color:var(--ink)}
+ol.q{padding-left:22px}
+ol.q li{margin-bottom:8px}
+@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<div class="meta">Shopfront Scout · design doc (draft for review) · 12 Dec 2026 · Claude × Tavily Build Day, Seattle · Main Street track</div>
+<h1>Type your business and address; get one cited brief in about a minute.</h1>
+<div class="hgrid">
+  <div class="readout">
+    <div class="k">Four questions, <em>one brief</em>, every line sourced.</div>
+    <ol>
+      <li>What money can I apply for now?</li>
+      <li>What does the city require, and what does it cost?</li>
+      <li>What are my competitors charging and changing?</li>
+      <li>Which supply costs and recalls should I watch?</li>
+    </ol>
+    <div class="small">For people opening their first business in Greater Seattle, before or just after signing a lease.</div>
+  </div>
+  <div class="strips">
+    <div class="strip"><div class="dot"></div><div><b>The problem is documented by the city itself</b><span>63 steps and 16 forms to open a restaurant, about a year from permit to final inspection (<a href="https://innovation-hub.seattle.gov/2025/12/20/small-business-support-demystifying-and-improving-small-business-permitting">Seattle I&amp;P</a>).</span></div></div>
+    <div class="strip"><div class="dot"></div><div><b>Different from Homebase and ApronPrep</b><span>They answer one question: which permits. We answer four, from live sources.</span></div></div>
+    <div class="strip"><div class="dot"></div><div><b>The demo moment</b><span>The brief flags that Seattle's own permit page lists a stale fee and shows King County's current one.</span></div></div>
+    <div class="strip"><div class="dot"></div><div><b>Claude and Tavily each do real work</b><span>Tavily gathers live pages (Search, Extract, Map, Research, Monitor). Claude turns them into structured, cited findings.</span></div></div>
+  </div>
+</div>
+</div></header>
+
+<nav class="band" aria-label="Sections"><div class="wrap scroll">
+<a href="#demo">Demo story</a><a href="#screen">The screen</a><a href="#arch">Architecture</a><a href="#sections">How each section works</a><a href="#contract">Data contract</a><a href="#ai">Claude and Tavily</a><a href="#risks">Risks</a><a href="#plan">Build plan</a><a href="#open">Open questions</a>
+</div></nav>
+
+<section class="band" id="demo"><div class="wrap">
+<h2>The demo in three minutes</h2>
+<div class="flow">
+<div class="fs"><b>1. Fill the form</b><span>"Indian restaurant, Capitol Hill, Seattle", 3 competitors, 5 supplies</span></div>
+<div class="fs"><b>2. Cards fill in live</b><span>Each line arrives with a source chip and date</span></div>
+<div class="fs"><b>3. Read the summary strip</b><span>~$3,232 in fees · 3–6 months · grants open · alerts</span></div>
+<div class="fs"><b>4. Show the conflict flag</b><span>City page vs King County on the plan review fee</span></div>
+<div class="fs"><b>5. Check again</b><span>The monitor re-runs and marks what changed</span></div>
+</div>
+<p class="small">In scope: food businesses in Seattle, the four sections, the summary strip, change detection, one local web app. Out of scope: accounts, payments, filing forms, other cities, mobile apps.</p>
+</div></section>
+
+<section class="band alt" id="screen"><div class="wrap">
+<h2>One screen, summary first, cards fill in as they finish</h2>
+<div class="mock" role="img" aria-label="Sketch of the app screen: business form on the left, summary strip and four cards on the right">
+  <div class="mbar">Shopfront Scout <span>Check again</span></div>
+  <div class="mbody">
+    <div class="form">
+      <label>Business type</label><div class="f">Restaurant</div>
+      <label>Cuisine</label><div class="f">Indian (tandoor)</div>
+      <label>Address</label><div class="f">Capitol Hill, Seattle</div>
+      <label>Competitors</label><div class="f">3 restaurants nearby</div>
+      <label>Supplies</label><div class="f">basmati, ghee, paneer…</div>
+      <div class="go">Build brief</div>
+    </div>
+    <div class="right">
+      <div class="sum"><div><b>~$3,232</b>fees to open</div><div><b>3–6 mo</b>permits</div><div><b>4</b>grants open</div><div><b>2</b>supply alerts</div><div class="c"><b>1</b>sources disagree</div></div>
+      <div class="cards">
+        <div class="mc"><h3>Money available now</h3>
+          <div class="row"><span>City small business grant</span><span class="chip">seattle.gov · Dec 10</span></div>
+          <div class="row"><span>SBA microloan</span><span class="flag k">Deadline soon</span></div>
+        </div>
+        <div class="mc"><h3>What the city requires</h3>
+          <div class="row"><span>Health plan review · $756+</span><span class="flag">Conflict</span></div>
+          <div class="row"><span>Beer &amp; wine license · $600</span><span class="chip">lcb.wa.gov</span></div>
+        </div>
+        <div class="mc"><h3>Competitor moves</h3>
+          <div class="row"><span>Restaurant A · new lunch thali</span><span class="flag k">Changed</span></div>
+          <p class="loading">Reading 2 more menus…</p>
+        </div>
+        <div class="mc"><h3>Cost and supply alerts</h3>
+          <div class="row"><span>Ghee · price up</span><span class="chip">news · Dec 8</span></div>
+          <div class="row"><span>Paneer · recall check</span><span class="chip">fda.gov</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="small" style="margin-top:10px">Sketch only: the programs, competitors and alerts shown are placeholders, not research results. Flags: <b>Conflict</b> when two official sources disagree, <b>Changed</b> after a re-check, <b>Deadline soon</b> within 30 days. "Copy brief" copies it as Markdown.</p>
+</div></section>
+
+<section class="band" id="arch"><div class="wrap">
+<h2>Four pipelines run in parallel on a small Python server</h2>
+<p>The browser never sees the API keys. Each section is its own module, so a separate agent can build each one without touching the others.</p>
+<div class="arch">
+  <div class="box"><h3>Browser</h3>Static HTML and JS, no build step<ul><li><code>POST /api/brief</code> sends the profile</li><li><code>GET …/events</code> streams findings (SSE)</li><li><code>POST …/recheck</code> re-runs and diffs</li></ul></div>
+  <div class="box hot"><h3>FastAPI server</h3>Python 3.13 in the existing .venv<ul><li><code>orchestrator</code> runs 4 sections at once</li><li><code>services</code>: Tavily (cached), Claude</li><li><code>citations</code>: drops any finding without a fetched URL</li><li><code>monitor</code>: snapshot and diff</li></ul></div>
+  <div class="box"><h3>Four section modules</h3>Each is <code>run(profile, ctx) → SectionResult</code><ul><li>money · compliance</li><li>competitors · supply</li></ul></div>
+  <div class="box"><h3>Data</h3><ul><li><code>registry/</code> verified Seattle requirements and fees</li><li><code>fixtures/</code> a recorded run for offline demo</li><li><code>cache/</code>, <code>snapshots/</code> (not in git)</li></ul></div>
+</div>
+<p class="small" style="margin-top:12px">Why: the first card appears in about 15 seconds instead of waiting a minute for everything, and one slow or failed section doesn't block the others.</p>
+</div></section>
+
+<section class="band alt" id="sections"><div class="wrap">
+<h2>Every section: gather with Tavily, extract with Claude, guard the citations</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Section</th><th>Tavily gathers</th><th>Claude does</th><th>Output</th></tr></thead><tbody>
+<tr><td><b>Money available now</b></td><td>Search on seattle.gov, kingcounty.gov, commerce.wa.gov, sba.gov (last month); Extract the top 5 pages</td><td>Keeps programs that are open, rolling or upcoming: amount, deadline, eligibility</td><td>Program list</td></tr>
+<tr><td><b>What the city requires</b></td><td>Extract the official fee pages listed in the registry; Research (mini) for cuisine-specific rules</td><td>Confirms each fee against the live page; flags <b>Conflict</b>; orders by stage</td><td>Requirement list</td></tr>
+<tr><td><b>Competitor moves</b></td><td>Search for each competitor's site; Map to find its menu; Extract the menu</td><td>Items, price range, specials, promos; compares with the last snapshot</td><td>Competitor snapshots</td></tr>
+<tr><td><b>Cost and supply alerts</b></td><td>News search per supply (last week or month); recall search on fda.gov, fsis.usda.gov</td><td>Labels each a price spike, shortage or recall, with severity; dated sources only</td><td>Alert list</td></tr>
+<tr><td><b>Summary strip</b></td><td>none</td><td>Adds fees and timelines; counts programs and alerts; writes one "do this first" line</td><td>Summary</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div><h3>The registry is the backbone of compliance</h3><p>A JSON file of the Seattle requirements we've already checked against .gov pages: step, agency, fee, time, official URL, and the exact phrase to watch. Each run re-reads those pages live. That keeps the section fast and accurate while still showing live checking.</p></div>
+<div><h3>The citation guard stops made-up sources</h3><p>Claude may only cite URLs from that section's fetched pages. A finding with no URL, or a URL we didn't fetch, is dropped and logged.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="contract"><div class="wrap">
+<h2>One shared contract lets six agents build in parallel</h2>
+<p><code>schemas.py</code> holds the Pydantic models every part codes against. The frontend builds against a sample event stream before the backend exists.</p>
+<div class="cols">
+<pre>Profile      business_type, cuisine, address, seats,
+             serves_alcohol, competitors[], supplies[], stage
+Source       url, title, date, is_official
+Finding      id, headline, detail, sources[], flags[]
+  Program        + amount, deadline, status
+  Requirement    + stage, agency, fee_usd, time_estimate
+  Competitor     + name, price_range, items[], promos[]
+  Alert          + item, kind, severity
+SectionResult  section, findings[], queries_run, errors[]
+Summary      fees_to_open_usd, permit_timeline,
+             open_programs, alerts, conflicts, first_step</pre>
+<pre>Server-sent events, in order:
+
+section_started  {section}
+progress         {section, message}
+finding          {section, finding}
+section_done     {section, stats}
+summary          {summary}
+error            {section, message}
+done             {brief_id}</pre>
+</div>
+</div></section>
+
+<section class="band alt" id="ai"><div class="wrap">
+<h2>Claude structures and reasons; Tavily keeps it live</h2>
+<div class="cols">
+<div><h3>Claude</h3><table class="t"><tbody>
+<tr><td>Model</td><td><code>claude-opus-5-5</code> for every call</td></tr>
+<tr><td>Output</td><td><code>messages.parse</code> into Pydantic models, so no JSON parsing by hand</td></tr>
+<tr><td>Speed</td><td>Effort <code>low</code> for extraction, <code>medium</code> for the summary and conflicts; async client</td></tr>
+<tr><td>Safety net</td><td>Server-side fallbacks; check <code>stop_reason</code> before reading output</td></tr>
+<tr><td>Cost</td><td>Stable system prompt per section, so repeat runs reuse the prompt cache</td></tr>
+<tr><td>Grounding</td><td>"Use only the sources provided. Every finding cites their URLs. Unknown means null."</td></tr>
+</tbody></table></div>
+<div><h3>Tavily</h3><table class="t"><tbody>
+<tr><td>Search</td><td>All four sections, with domain and date filters</td></tr>
+<tr><td>Extract</td><td>Fee pages, program pages, competitor menus</td></tr>
+<tr><td>Map</td><td>Finding a competitor's menu page</td></tr>
+<tr><td>Research</td><td>Cuisine-specific compliance (e.g. tandoor)</td></tr>
+<tr><td>Monitor</td><td>Snapshot and diff on "Check again"</td></tr>
+<tr><td>Budget</td><td>About 15–25 searches and 10–20 extracts per brief; every response cached on disk</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap">
+<h2>Built to survive a live demo</h2>
+<div class="scroll"><table class="t stack"><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody>
+<tr><td>Venue Wi-Fi fails</td><td>Demo mode replays a recorded run with realistic timing</td></tr>
+<tr><td>A full run is slow</td><td>Parallel sections, <code>low</code> effort, cache, cards stream as they finish; 45 s limit per section</td></tr>
+<tr><td>Menus are images or PDFs</td><td>Advanced extract; otherwise show "menu not readable"</td></tr>
+<tr><td>Made-up sources</td><td>Citation guard plus an "official source" badge</td></tr>
+<tr><td>Grant pages are stale</td><td>Keep only programs with a deadline or a stated open/rolling status</td></tr>
+<tr><td>Tavily credits</td><td>Disk cache; rehearsals use fixtures</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band dark" id="plan"><div class="wrap">
+<h2>Contract first, then six workstreams in parallel</h2>
+<div class="tl">
+<div class="ph"><span>Phase 0 · contract (me)</span><div class="bar"><i style="width:22%"></i></div><span class="v">~20 min</span></div>
+<div class="ph p1"><span>Phase 1 · parallel build</span><div class="bar"><i style="width:100%"></i></div><span class="v">60–75 min</span></div>
+<div class="ph"><span>Phase 2 · integrate, live test</span><div class="bar"><i style="width:40%"></i></div><span class="v">~30 min</span></div>
+<div class="ph"><span>Phase 3 · record demo, rehearse</span><div class="bar"><i style="width:27%"></i></div><span class="v">~20 min</span></div>
+</div>
+<div class="agents" style="color:var(--ink)">
+<div class="ag crit"><b>A · Core backend</b><span>Server, streaming, Tavily/Claude wrappers, citation guard, monitor, demo mode</span><span class="done">Done: the endpoint streams events</span></div>
+<div class="ag"><b>B · Compliance</b><span>Registry from our research, live fee checks, conflict flag</span><span class="done">Done: ~20 items, ≈$3,232, conflict shown</span></div>
+<div class="ag"><b>C · Money</b><span>Grants, loans and city programs from official domains</span><span class="done">Done: ≥3 open programs with sources</span></div>
+<div class="ag"><b>D · Competitors</b><span>Find site, map menu, extract prices and promos</span><span class="done">Done: 3 snapshots or "not readable"</span></div>
+<div class="ag"><b>E · Supply</b><span>Price news and FDA/USDA recalls per supply</span><span class="done">Done: alert or "no change" per supply</span></div>
+<div class="ag crit"><b>F · Frontend</b><span>The screen above, live cards, source chips, flags</span><span class="done">Done: works on sample events alone</span></div>
+</div>
+<p class="small" style="margin-top:14px">Rules for every agent: code only against the contract, stay inside its own folder, cache every Tavily call, cite only fetched URLs, keep secrets out of code and logs. Red marks the two critical paths.</p>
+</div></section>
+
+<section class="band" id="open"><div class="wrap">
+<h2>Open questions</h2>
+<ol class="q">
+<li>Is the demo persona and location right, with Capitol Hill as the placeholder?</li>
+<li>Should the app also publish a shareable page of the brief, or is in-app enough?</li>
+<li>Fleet size: six agents in parallel is fastest but costs noticeably more tokens than building one at a time.</li>
+<li>Git: the repo is initialized locally with no commits. When should I commit, and is there a remote?</li>
+</ol>
+<p class="small">Source files: DESIGN.md and PLAN.md in shopfront-scout-app.</p>
+</div></section>
+
+</body>
+</html>

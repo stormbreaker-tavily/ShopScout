@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopfront Scout competitor analysis</title>
+<meta name="claude:search" content="A competitor analysis and compliance checklist for a tool that helps first-time owners open a small business, tested on an Indian restaurant in Seattle. It opens with the verdict and key findings, then a coverage grid comparing competitors, then step-by-step permits with fees and official links. Like a strategy memo or market brief with a regulatory checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--soft:light-dark(#eef1f4,#1c2024);--line:light-dark(#b9c1c8,#363d44);--mute:light-dark(#4a535b,#a9b2ba);--red:light-dark(#e8251a,#ff5a4e);--on:light-dark(#0b0c0d,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:12px}
+h3{font-size:20px;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.meta{color:var(--mute);font-size:14px;margin-bottom:18px}
+.small{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+nav.band{padding-block:10px;background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:5}
+nav .scroll{display:flex;gap:20px;white-space:nowrap;font-size:14px;font-weight:500}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+@media(max-width:900px){nav.band{position:static}}
+
+/* hero */
+.hero{background:var(--panel)}
+.hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:22px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.readout{background:var(--ink);color:var(--bg);padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.readout .k{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(56px,8vw,104px);line-height:.95;color:var(--red)}
+.readout .row{display:flex;gap:22px;flex-wrap:wrap}
+.readout .row div{flex:1 1 120px}
+.readout .n{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1}
+.readout .l{font-size:14px;opacity:.85}
+.readout a{color:var(--bg)}
+.strips{display:grid;gap:8px;align-content:start}
+.strip{background:var(--bg);padding:14px 18px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.strip b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;line-height:1.25;margin-bottom:4px}
+.strip span{font-size:15px;color:var(--mute)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);margin-top:5px}
+.dot.k{background:var(--ink)}
+.verdict{background:var(--red);color:#fff;padding:16px 20px;margin-top:8px;font-weight:600;font-size:17px}
+
+/* matrix */
+.mx{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.mx th,.mx td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx thead th{font-family:"Inter Tight",sans-serif;font-size:15px;vertical-align:bottom}
+.mx thead th.us{background:var(--red);color:#fff}
+.mx td.us{background:light-dark(#fde5e3,#3a1c1a)}
+.mx tr.edge td:first-child{font-weight:600}
+.y,.n,.q,.p{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.y{background:var(--ink)}.n{border:2px solid var(--line)}.q{border:2px dashed var(--mute)}.p{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:2px solid var(--ink)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}
+.key span{display:flex;gap:6px;align-items:center}
+
+/* fees bars */
+.fees{display:grid;gap:8px;margin-top:14px}
+.fee{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.fee .bar{height:22px;background:var(--soft)}
+.fee .bar i{display:block;height:100%;background:var(--ink)}
+.fee.big .bar i{background:var(--red)}
+.fee .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:600px){.fee{grid-template-columns:minmax(0,1fr) 5em}.fee .bar{grid-column:1/-1;grid-row:2}}
+.total{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:16px;border-top:2px solid var(--ink);padding-top:12px}
+.total .n{font-family:"Inter Tight",sans-serif;font-size:40px;font-weight:700;color:var(--red)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin:18px 0 6px;counter-reset:s}
+.step{border-top:6px solid var(--ink);padding:12px 14px 12px 0}
+.step:first-child{border-color:var(--red)}
+.step b{font-family:"Inter Tight",sans-serif;font-size:18px;display:block}
+.step span{font-size:14px;color:var(--mute)}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 4px}
+.t th,.t td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-family:"Inter Tight",sans-serif;font-size:14px;color:var(--mute);font-weight:600}
+.t td:last-child{font-size:14px}
+.t strong{white-space:nowrap}
+
+.alt{background:var(--soft)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark a{color:var(--bg)}
+.dark .small{color:inherit;opacity:.8}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.5vw,32px)}
+.card{background:var(--bg);padding:20px}
+.card h3{margin-top:0}
+.groups{display:grid;gap:8px}
+.g{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--bg);padding:14px 18px;font-size:15px}
+.g b{font-family:"Inter Tight",sans-serif;font-size:17px}
+.g .w{color:var(--mute)}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:4px}}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);display:block}
+.flag{border-left:6px solid var(--red);padding:4px 0 4px 16px;margin:16px 0}
+.flag b{font-family:"Inter Tight",sans-serif;font-size:19px;display:block;margin-bottom:4px}
+ol.rank{padding-left:22px;margin:0}
+ol.rank li{margin-bottom:12px;max-width:72ch}
+ol.rank li b{font-family:"Inter Tight",sans-serif}
+pre{overflow-x:auto;background:var(--soft);padding:14px;font-size:14px}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+footer{font-size:14px}
+
+@media(max-width:600px){table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div class="meta">Shopfront Scout · competitor analysis · as of 12 Dec 2026 · test case: a first-time owner opening an Indian restaurant (tandoor, beer and wine) in Seattle</div>
+<h1>A permit checklist alone won't win. A live, four-part brief for one address can.</h1>
+<div class="hgrid">
+  <div class="readout">
+    <div>
+      <div class="l">Seattle's own count of what it takes to open a restaurant</div>
+      <div class="k">63 steps</div>
+    </div>
+    <div class="row">
+      <div><div class="n">16</div><div class="l">forms</div></div>
+      <div><div class="n">~1 yr</div><div class="l">construction permit to final inspection</div></div>
+      <div><div class="n">1.5%</div><div class="l">restaurant net margin in 2024, down from 4%</div></div>
+    </div>
+    <div class="l">Source: <a href="https://innovation-hub.seattle.gov/2025/12/20/small-business-support-demystifying-and-improving-small-business-permitting">City of Seattle Innovation &amp; Performance, Dec 2025</a> (step count from a 2022 IJ analysis)</div>
+  </div>
+  <div class="strips">
+    <div class="strip"><div class="dot"></div><div><b>Permit checklists are already crowded</b><span>Homebase gives a free AI permit roadmap with a .gov link for each item. ApronPrep is restaurant-specific, covers Seattle and costs $0–$40/month.</span></div></div>
+    <div class="strip"><div class="dot"></div><div><b>Nobody combines the four sections</b><span>No competitor found puts money available, compliance, supply costs and competitor moves into one cited brief.</span></div></div>
+    <div class="strip"><div class="dot"></div><div><b>Even official guides are stale</b><span>Seattle's own permit page says plan review costs $444–$888. King County's 2026 schedule says $756–$1,008 plus $252/hr.</span></div></div>
+    <div class="strip"><div class="dot k"></div><div><b>Pitch it before the lease</b><span>For first-time owners: "Know the real cost, timeline and money available for your address and menu before you sign."</span></div></div>
+    <div class="verdict">Lead with the four-part brief and the fees it checks against .gov pages. Don't pitch it as "the first AI permit checklist".</div>
+  </div>
+</div>
+</div>
+</header>
+
+<nav class="band" aria-label="Sections"><div class="wrap scroll">
+<a href="#coverage">Coverage grid</a><a href="#cost">Cost to open</a><a href="#checklist">Checklist</a><a href="#competitors">Competitors</a><a href="#accuracy">Accuracy findings</a><a href="#positioning">Positioning</a><a href="#gaps">Unconfirmed</a><a href="#method">Method</a>
+</div></nav>
+
+<section class="band" id="coverage">
+<div class="wrap">
+<h2>Competitors stop at permits; the other three sections are open</h2>
+<p>What each product does, according to its own pages, compared with what Shopfront Scout plans to do.</p>
+<div class="scroll">
+<table class="mx">
+<thead><tr><th>Capability</th><th class="us">Shopfront Scout (planned)</th><th>ApronPrep</th><th>Homebase assistant</th><th>ZenBusiness Velo</th><th>Seattle OED + SDCI</th><th>Harbor / Avalara</th></tr></thead>
+<tbody>
+<tr><td>Permit list for your address</td><td class="us"><i class="y" title="Yes"></i></td><td><i class="y" title="Yes"></i></td><td><i class="y" title="Yes"></i></td><td><i class="p" title="General"></i></td><td><i class="p" title="Guides and human coaching"></i></td><td><i class="y" title="Yes"></i></td></tr>
+<tr><td>Official source for each item</td><td class="us"><i class="y" title="Yes"></i></td><td><i class="y" title="Downloads the government form"></i></td><td><i class="y" title=".gov link each"></i></td><td><i class="q" title="Not stated"></i></td><td><i class="y" title="Is the source"></i></td><td><i class="q" title="Not stated"></i></td></tr>
+<tr><td>Restaurant or cuisine depth</td><td class="us"><i class="y" title="Goal"></i></td><td><i class="y" title="Restaurant-specific"></i></td><td><i class="q" title="Not stated"></i></td><td><i class="n" title="No"></i></td><td><i class="p" title="Restaurant guides"></i></td><td><i class="n" title="No"></i></td></tr>
+<tr><td>Live or monitored data</td><td class="us"><i class="y" title="Tavily"></i></td><td><i class="y" title="Says daily"></i></td><td><i class="q" title="Not stated"></i></td><td><i class="p" title="Deadline alerts"></i></td><td><i class="p" title="Manual; stale fee found"></i></td><td><i class="p" title="Requirements database"></i></td></tr>
+<tr class="edge"><td>Grants, loans and city money open now</td><td class="us"><i class="y" title="Yes"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="q" title="Not stated"></i></td><td><i class="p" title="Separate OED pages"></i></td><td><i class="n" title="No"></i></td></tr>
+<tr class="edge"><td>Competitor menu and price changes</td><td class="us"><i class="y" title="Yes"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="p" title="Business Decision Engine research tool"></i></td><td><i class="n" title="No"></i></td></tr>
+<tr class="edge"><td>Supply cost spikes and recalls</td><td class="us"><i class="y" title="Yes"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td><td><i class="n" title="No"></i></td></tr>
+<tr><td>Fills or files the forms</td><td class="us"><i class="n" title="Not planned"></i></td><td><i class="y" title="Yes"></i></td><td><i class="n" title="No"></i></td><td><i class="y" title="Formation"></i></td><td><i class="n" title="No"></i></td><td><i class="y" title="Yes"></i></td></tr>
+<tr><td>Price</td><td class="us">not set</td><td>$0–$40/mo</td><td>Free</td><td>Free chat; $0–$299/yr</td><td>Free</td><td>$99–$500+</td></tr>
+</tbody>
+</table>
+</div>
+<div class="key"><span><i class="y"></i> stated on its own page</span><span><i class="p"></i> partly</span><span><i class="n"></i> not part of the product as described</span><span><i class="q"></i> not stated on pages read</span></div>
+<p class="small" style="margin-top:10px">Hover a mark for detail. Bold rows are the three sections no competitor covers.</p>
+</div>
+</section>
+
+<section class="band alt" id="cost">
+<div class="wrap">
+<h2>About $3,200 in government fees before construction starts</h2>
+<p>Official fees for a 51–150 seat, Risk 3 Indian restaurant with beer and wine, remodeling an existing space. Build-out, trade permits and contractors are extra and much larger.</p>
+<div class="fees">
+<div class="fee big"><span>King County annual food permit (Risk 3)</span><div class="bar"><i style="width:100%"></i></div><span class="v">$1,134</span></div>
+<div class="fee big"><span>Health plan review, remodel (3 hr base)</span><div class="bar"><i style="width:66.7%"></i></div><span class="v">$756+</span></div>
+<div class="fee"><span>WSLCB beer and wine license</span><div class="bar"><i style="width:52.9%"></i></div><span class="v">$600</span></div>
+<div class="fee"><span>Fire hood suppression inspection</span><div class="bar"><i style="width:37.6%"></i></div><span class="v">$426</span></div>
+<div class="fee"><span>Sign permit (first 32 sq ft)</span><div class="bar"><i style="width:17%"></i></div><span class="v">$193</span></div>
+<div class="fee"><span>Seattle business license 2026</span><div class="bar"><i style="width:6.4%"></i></div><span class="v">$73</span></div>
+<div class="fee"><span>WA business license (open)</span><div class="bar"><i style="width:4.4%"></i></div><span class="v">$50</span></div>
+<div class="fee"><span>Food worker card, per worker</span><div class="bar"><i style="width:0.9%"></i></div><span class="v">$10</span></div>
+</div>
+<div class="total"><span class="n">$3,232</span><span>plus $10 per food worker, plus $252 per extra plan review hour. New construction plan review is $1,008, not $756.</span></div>
+<p class="small" style="margin-top:12px">Sources: <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&amp;hash=95431ACD5356F5C13071CCBC053B54A8">KC 2026 fees</a> · <a href="https://lcb.wa.gov/licensing/retail_liquor_and_endorsement_description_and_fees_info">WSLCB</a> · <a href="https://www.seattle.gov/fire/business-services/construction-inspections">SFD</a> · <a href="https://www.seattle.gov/sdci/permits/permits-we-issue-(a-z)/sign-awning-and-billboard-permit">SDCI sign</a> · <a href="https://www.seattle.gov/documents/Departments/CityFinance/Business%20Licenses/BLTC%20Application%20Packet-2026%20rate.pdf">Seattle BLTC</a> · <a href="https://dor.wa.gov/open-business/apply-business-license/variable-business-license-processing-fees">WA DOR</a> · <a href="https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-worker-cards/food-worker-card">KC food worker card</a>. Risk 3 is our assumption for a menu with cooking, cooling and reheating; King County sets the actual category.</p>
+</div>
+</section>
+
+<section class="band" id="checklist">
+<div class="wrap">
+<h2>The checklist: six stages, 3–6 months of permits after the lease</h2>
+<div class="steps">
+<div class="step"><b>Before the lease</b><span>Free SDCI coaching, zoning, KC pre-submittal</span></div>
+<div class="step"><b>Register</b><span>State UBI, Seattle license, EIN</span></div>
+<div class="step"><b>Health permit</b><span>Plan review, annual permit, cards</span></div>
+<div class="step"><b>Build-out and fire</b><span>SDCI, hood, tandoor exhaust, FOG, signs</span></div>
+<div class="step"><b>Beer and wine</b><span>File ~90 days before opening</span></div>
+<div class="step"><b>Hiring</b><span>$21.30/hr, sick time, L&amp;I, ESD, PFML</span></div>
+</div>
+<p class="small">Longest items: King County plan review (initial review can take 8–10 weeks), the liquor license (60–90 days), and complex SDCI reviews (8–12 weeks), which run in parallel. The city's own average from construction permit to final inspection is about one year.</p>
+
+<h3>1. Before signing a lease</h3>
+<table class="t stack"><thead><tr><th>Step</th><th>Why it matters</th><th>Cost / time</th><th>Official source</th></tr></thead><tbody>
+<tr><td>Free SDCI permit coaching</td><td>Change of use, hood and grease interceptor needs can rule out a site</td><td>Free; assisted projects get permits <strong>57% faster</strong></td><td><a href="https://buildingconnections.seattle.gov/2025/04/01/small-business-support-with-dedicated-permit-services">SDCI</a></td></tr>
+<tr><td>Zoning and Master Use Permit check</td><td>A conditional use permit can add months</td><td><strong>5–7 months, $3,700–$5,000</strong> if needed; coaching free or $125</td><td><a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits">Seattle OED</a></td></tr>
+<tr><td>Pre-submittal meeting with KC Food Protection</td><td>Makes sure the plan review submission is complete</td><td>Free</td><td><a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits">Seattle OED</a></td></tr>
+</tbody></table>
+
+<h3>2. Register the business</h3>
+<table class="t stack"><thead><tr><th>Step</th><th>Detail</th><th>Cost</th><th>Official source</th></tr></thead><tbody>
+<tr><td>LLC or corporation (if not a sole proprietor)</td><td>WA Secretary of State first</td><td>State fee</td><td><a href="https://www.business.wa.gov/site/alias__business/949/checklist-opening-a-business.aspx">ORIA checklist</a></td></tr>
+<tr><td>WA Business License + UBI</td><td>Also registers sales tax; tick "hiring" to open L&amp;I and ESD accounts</td><td><strong>$50</strong>; $5 per trade name</td><td><a href="https://dor.wa.gov/open-business/apply-business-license/variable-business-license-processing-fees">WA DOR</a></td></tr>
+<tr><td>Seattle Business License Tax Certificate</td><td>Expires Dec 31; half fee if opening July 1 or later</td><td><strong>$73</strong> (2026); +$10 per branch</td><td><a href="https://www.seattle.gov/documents/Departments/CityFinance/Business%20Licenses/BLTC%20Application%20Packet-2026%20rate.pdf">Seattle 2026 application</a></td></tr>
+<tr><td>Federal EIN</td><td>Needed for employees and most entities</td><td>Free</td><td>IRS</td></tr>
+</tbody></table>
+<p class="small">Greater Seattle: Bellevue, Redmond, Kent and other cities have their own city licenses. <a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/restaurants">Seattle OED</a> says to check with each city.</p>
+
+<h3>3. Health permit (Public Health – Seattle &amp; King County)</h3>
+<table class="t stack"><thead><tr><th>Step</th><th>Detail</th><th>Cost / time</th><th>Official source</th></tr></thead><tbody>
+<tr><td>Food plan review</td><td>Before any construction</td><td>New <strong>$1,008</strong> / remodel <strong>$756</strong>, then $252/hr; 8–10 weeks initial review</td><td><a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&amp;hash=95431ACD5356F5C13071CCBC053B54A8">KC 2026 fees</a></td></tr>
+<tr><td>Annual food service permit</td><td>Permit year Apr 1–Mar 31, prorated in year one; late fees 10–30%</td><td>51–150 seats: <strong>$441 / $756 / $1,134</strong> (Risk 1/2/3)</td><td><a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&amp;hash=95431ACD5356F5C13071CCBC053B54A8">KC 2026 fees</a></td></tr>
+<tr><td>Pre-operational inspection</td><td>After the application to operate</td><td>Book at least 1 week ahead</td><td><a href="https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/permanent-food-business-permit">KC permit page</a></td></tr>
+<tr><td>Food Worker Card</td><td>Every food worker</td><td><strong>$10</strong> each</td><td><a href="https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-worker-cards/food-worker-card">King County</a></td></tr>
+<tr><td>Plumbing and gas permits</td><td>Sinks, and the gas line for the tandoor and range</td><td>Through Public Health, not SDCI</td><td><a href="https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/permanent-food-business-permit">KC permit page</a></td></tr>
+</tbody></table>
+
+<h3>4. Build-out, hood, tandoor and fire</h3>
+<table class="t stack"><thead><tr><th>Step</th><th>Detail</th><th>Cost / time</th><th>Official source</th></tr></thead><tbody>
+<tr><td>SDCI construction permit</td><td>Plus change of use if the space wasn't a restaurant before</td><td>Minor ~24 hr; remodels 5–8 weeks; architect required over <strong>$75,000</strong></td><td><a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits">Seattle OED</a></td></tr>
+<tr><td>Mechanical permit + Kitchen Hood Worksheet</td><td>A <strong>charcoal tandoor needs its own separate exhaust</strong>; it can't share the main hood duct</td><td>Part of the drawing set</td><td><a href="https://www.seattle.gov/documents/Departments/SDCI/Forms/CommKitchenHoodWorksheet.pdf">SDCI worksheet</a></td></tr>
+<tr><td>Fire hood suppression inspection</td><td>K-class extinguisher required</td><td><strong>$426</strong></td><td><a href="https://www.seattle.gov/fire/business-services/construction-inspections">Seattle Fire</a></td></tr>
+<tr><td>Grease interceptor (FOG)</td><td>Required for any commercial kitchen; suspended units need approval first; clean at 25% full</td><td>Penalties <strong>$250–$5,000</strong></td><td><a href="https://www.seattle.gov/utilities/protecting-our-environment/sustainability-tips/fats-oils-and-grease-(fog)/fog-commercial-kitchens">SPU FOG</a></td></tr>
+<tr><td>Sign or awning permit</td><td>Signs over 5 sq ft or lit</td><td><strong>$193.20</strong> first 32 sq ft; ~1 week</td><td><a href="https://www.seattle.gov/sdci/permits/permits-we-issue-(a-z)/sign-awning-and-billboard-permit">SDCI</a></td></tr>
+<tr><td>Sidewalk seating (optional)</td><td>Right-of-way permit</td><td>Tables $146; sidewalk café $516</td><td><a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits">Seattle OED</a></td></tr>
+</tbody></table>
+
+<h3>5. Beer and wine</h3>
+<table class="t stack"><thead><tr><th>Step</th><th>Detail</th><th>Cost / time</th><th>Official source</th></tr></thead><tbody>
+<tr><td>WSLCB Restaurant Beer/Wine license</td><td>An endorsement on the state business license; minimum food service required</td><td><strong>$600/yr</strong> beer and wine ($300 each); spirits $2,200–$2,700</td><td><a href="https://lcb.wa.gov/licensing/retail_liquor_and_endorsement_description_and_fees_info">WSLCB fees</a></td></tr>
+<tr><td>Timeline</td><td>Local authority has 20 days to object; 14-day public notice posting</td><td><strong>60–90 days</strong>; file ~90 days out</td><td><a href="http://lcb.wa.gov/licensing/applicant-faqs">WSLCB FAQ</a></td></tr>
+</tbody></table>
+
+<h3>6. Hiring</h3>
+<table class="t stack"><thead><tr><th>Rule</th><th>Key numbers</th><th>Applies to you?</th><th>Official source</th></tr></thead><tbody>
+<tr><td>Seattle minimum wage</td><td><strong>$21.30/hr</strong> 2026; <strong>$22.14/hr</strong> 2027; tips don't count</td><td>Yes</td><td><a href="https://www.seattle.gov/laborstandards/ordinances/minimum-wage">Seattle OLS</a></td></tr>
+<tr><td>Paid Sick &amp; Safe Time</td><td>1 hr per 40 worked (1–49 FTEs); annual poster</td><td>Yes</td><td><a href="https://www.seattle.gov/laborstandards/ordinances/paid-sick-and-safe-time">Seattle OLS</a></td></tr>
+<tr><td>Secure Scheduling</td><td>500+ employees and 40+ full-service locations</td><td>No, not for a single new restaurant</td><td><a href="https://www.seattle.gov/laborstandards/ordinances/secure-scheduling">Seattle OLS</a></td></tr>
+<tr><td>L&amp;I, ESD, Paid Family &amp; Medical Leave</td><td>PFML premium 1.13% (2026)</td><td>Yes; opened via the state license</td><td><a href="https://lni.wa.gov/insurance/insurance-requirements/how-to-get-a-workers-compensation-account">L&amp;I</a> · <a href="https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates">ESD</a> · <a href="https://paidleave.wa.gov/app/uploads/2021/12/Employer-Wage-Reporting-and-Premiums-Toolkit-v25.1-2026.06.26.pdf">PFML</a></td></tr>
+</tbody></table>
+<p class="small">Free, private labor-standards help: 206-256-5297 (<a href="https://laborstandards.seattle.gov/2025/09/30/office-of-labor-standards-announces-seattles-2026-minimum-wage">Seattle OLS</a>).</p>
+</div>
+</section>
+
+<section class="band alt" id="competitors">
+<div class="wrap">
+<h2>29 alternatives in five groups; two compete head-on</h2>
+<div class="cols" style="margin-bottom:22px">
+<div class="card"><h3>ApronPrep</h3><p>Restaurant compliance AI: "53 parallel AI authority experts", 157+ cities, 9,849 requirements. Turns each permit into a fill-in form and says it "monitors city and state databases daily". <strong>$0 / $20 / $40 a month.</strong></p><p class="small">Strongest on compliance. Don't compete on form-filling. <a href="https://apronprep.ai/about">About</a> · <a href="https://apronprep.ai/pricing">Pricing</a></p></div>
+<div class="card"><h3>Homebase permit assistant</h3><p>Free, no account, about 3 minutes. Gives a sequenced roadmap with a .gov link per item and CSV export, as a lead magnet for Homebase payroll and scheduling.</p><p class="small">Nearly word for word Shopfront Scout's compliance pitch. Expect "why not Homebase?" from judges. <a href="https://www.joinhomebase.com/how-to-get-a-business-license-tool">Tool</a></p></div>
+</div>
+<div class="groups">
+<div class="g"><div><b>Government guides</b><span class="lbl">Seattle OED, SDCI, DOR wizard, ORIA, KC, SBDC, SCORE, Library</span></div><div><span class="lbl">Strength</span>Free, authoritative, human coaching</div><div class="w"><span class="lbl">Gap</span>Spread across 5+ agencies; stale fee found; handbook in 8 languages, none South Asian</div></div>
+<div class="g"><div><b>AI permit finders</b><span class="lbl">ApronPrep, Homebase, ZenBusiness Velo, SPIRITT, Bizzby</span></div><div><span class="lbl">Strength</span>Personalized by address, fast, cheap or free</div><div class="w"><span class="lbl">Gap</span>Compliance only</div></div>
+<div class="g"><div><b>Filing services</b><span class="lbl">Harbor Compliance, Avalara, LegalZoom</span></div><div><span class="lbl">Strength</span>They file the forms for you</div><div class="w"><span class="lbl">Gap</span>Built for multi-state companies; Avalara's Seattle restaurant text is generic</div></div>
+<div class="g"><div><b>Renewal trackers</b><span class="lbl">ExpiryEdge, Copliancy</span></div><div><span class="lbl">Strength</span>Keep you compliant after opening</div><div class="w"><span class="lbl">Gap</span>Assume you already know your permits</div></div>
+<div class="g"><div><b>Content, consultants, associations</b><span class="lbl">Toast, FoodDocs, AmericanRightsGuide, Piedmont Avenue, Scout Services, WA Hospitality Assn</span></div><div><span class="lbl">Strength</span>Checklists, hands-on help, advocacy</div><div class="w"><span class="lbl">Gap</span>Generic, or expensive and not scalable</div></div>
+</div>
+<p class="small" style="margin-top:12px">The full 29-row table with sources is in lists/Seattle new business compliance helpers.md. It isn't exhaustive: South Asian business groups and Eastside city programs didn't come up in these searches.</p>
+</div>
+</section>
+
+<section class="band" id="accuracy">
+<div class="wrap">
+<h2>Live checking caught errors that static sources missed</h2>
+<p>These are the strongest demo moments: they show Tavily Extract and Monitor finding things a static database or a model's training data can't.</p>
+<div class="flag"><b>The city's own guide has a stale fee</b><p><a href="https://www.seattle.gov/economic-development/start-a-business/food-business-handbook/permits">Seattle OED</a> lists plan review at $444–$888. <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf?rev=09ce3ebf747f42638de9b1c4aebfd151&amp;hash=95431ACD5356F5C13071CCBC053B54A8">King County 2026</a> charges a $756 or $1,008 base before any hourly charges. KC has already posted a <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/2027/food-program-fees-through-2027.pdf?rev=c41aa40580494a99a25aa256f00285d1&amp;hash=32BD6A0CB1FC2A3A95419A9F3CC571B1">2027 schedule</a> (0–12 seats, Risk 3: $945 → $979).</p></div>
+<div class="flag"><b>An aggregator's Seattle page doesn't match official sources</b><p><a href="https://americanrightsguide.com/business-compliance/seattle-wa/pizza-restaurant">AmericanRightsGuide</a> lists a "Washington Food Service License, $275–$425" and a "$150–$250 grease trap permit" from a "Seattle Utilities Department". The official pages read describe a King County permit at $441–$1,386 and a FOG Program approval with no permit fee listed (<a href="https://www.seattle.gov/utilities/protecting-our-environment/sustainability-tips/fats-oils-and-grease-(fog)/fog-commercial-kitchens">SPU</a>).</p></div>
+<div class="flag"><b>Tavily Research's own gaps, closed with Search and Extract</b><p>It took KC permit fees and the $50 state fee from secondary sites; both were confirmed on official pages. It also reported a conflict over the Seattle license exemption ($2,000 vs $4,000). The <a href="https://www.seattle.gov/documents/Departments/CityFinance/Business%20Licenses/BLTC%20Application%20Packet-2026%20rate.pdf">2026 city application</a> settles it at $4,000.</p></div>
+<p><strong>Lesson for the build:</strong> Research → check each fee against the .gov page with Extract → Monitor that page. No competitor shows it does this.</p>
+</div>
+</section>
+
+<section class="band dark" id="positioning">
+<div class="wrap">
+<h2>Positioning: what to lead with, in order of how defensible it is</h2>
+<ol class="rank">
+<li><b>One brief, four live sections.</b> Grants and loans + compliance + supply costs + competitor moves. ApronPrep and Homebase stop at compliance.</li>
+<li><b>It catches stale official info.</b> Demo the plan review fee conflict: "the city's own page is out of date, and here's the county source."</li>
+<li><b>Depth for the specific cuisine and site.</b> A tandoor brings separate solid-fuel exhaust, a Risk 3 permit, a gas permit and a FOG interceptor. Generic tools stop at "you need a health permit."</li>
+<li><b>Pre-lease timing.</b> Point owners to SDCI's free coaching (57% faster permits). The city found owners sign leases "with little understanding of all the requirements."</li>
+<li><b>Language access (not yet validated).</b> The city handbook's 8 languages include no Hindi, Punjabi, Gujarati, Tamil, Telugu or Urdu. Claude could write the brief in the owner's language.</li>
+</ol>
+<p style="margin-top:18px"><strong>Avoid:</strong> "the first AI permit checklist" (Homebase, ApronPrep, Velo and SPIRITT already exist) and promising to file forms.</p>
+<p><strong>Answer for "why not Homebase or ApronPrep?":</strong> They answer one question. Shopfront Scout answers four, checks its fee numbers against the official pages, and watches them for changes.</p>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="wrap">
+<h2>Still unconfirmed</h2>
+<table class="t stack"><thead><tr><th>Open item</th><th>What we found</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Indoor charcoal tandoor rules</td><td>Only the SDCI worksheet's "separate exhaust" rule; the SFD solid-fuel permit conditions found are for outdoor cooking</td><td>Ask Seattle Fire (206-386-1450) before choosing charcoal over gas</td></tr>
+<tr><td>SFD operational permit fee</td><td>Only a third-party range ($206–$1,450)</td><td>Confirm with SFD</td></tr>
+<tr><td>Risk category</td><td>Risk 3 assumed</td><td>King County sets it from the menu</td></tr>
+<tr><td>Restaurant Success initiative</td><td>Launch announcement only</td><td>Check if still active</td></tr>
+<tr><td>Competitor internals</td><td>ApronPrep's Seattle page wouldn't extract; no launch dates, funding or user counts found</td><td>Try the tools by hand</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band alt" id="method">
+<div class="wrap">
+<h2>How this was built: five Tavily skills, live on 12 Dec 2026</h2>
+<table class="t stack"><thead><tr><th>Skill</th><th>What it did</th><th>File in Hackathon1212</th></tr></thead><tbody>
+<tr><td>Research</td><td>Deep cited report on every license and obligation (43 sources)</td><td>reports/Indian restaurant Seattle compliance (Tavily Research raw).md</td></tr>
+<tr><td>Search</td><td>30+ targeted searches, mostly .gov-only, to verify fees and fill gaps</td><td>.tavily/*.json</td></tr>
+<tr><td>List</td><td>Deduplicated table of 29 competitors and alternatives</td><td>lists/Seattle new business compliance helpers.md</td></tr>
+<tr><td>Entity</td><td>Profiles of key competitors from their own pages</td><td>entities/Competitor profiles.md</td></tr>
+<tr><td>Monitor</td><td>3 monitors with baselines: fee pages (weekly), AI competitor launches (weekly), permit news (daily)</td><td>monitors/ + run_monitor.py</td></tr>
+</tbody></table>
+<p style="margin-top:16px"><button class="copy" id="cp" type="button">Copy monitor commands</button></p>
+<pre id="cmds">cd Hackathon1212 &amp;&amp; set -a &amp;&amp; . ./.env &amp;&amp; set +a
+.venv/bin/python monitors/run_monitor.py "monitors/Seattle restaurant fee pages"
+.venv/bin/python monitors/run_monitor.py "monitors/AI permit roadmap competitors"
+.venv/bin/python monitors/run_monitor.py "monitors/Seattle restaurant permitting news"</pre>
+<footer class="small">Educational research, not legal advice. Confirm every requirement with the issuing agency before you rely on it.</footer>
+</div>
+</section>
+
+<script>
+{
+  const b=document.getElementById('cp');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('cmds').textContent);b.textContent='Copied'}
+    catch(e){b.textContent='Select the text below to copy'}
+  });
+}
+</script>
+</body>
+</html>
