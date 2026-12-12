@@ -1,5 +1,6 @@
 """Shopfront Scout: from cafe idea to open doors.  Run: streamlit run app.py"""
 import html
+import os
 
 import streamlit as st
 
@@ -90,8 +91,9 @@ def pill(status):
 
 def card_html(it):
     url = it.get("url", "")
+    new = ' <span class="pill" style="background:#C8553D;color:#FFF">New</span>' if it.get("new") else ""
     src = f'<a class="src" href="{esc(url)}" target="_blank">{esc(domain(url))} ↗</a>' if url else ""
-    return (f'<div class="card"><div class="card-top">{pill(it.get("status", ""))}{src}</div>'
+    return (f'<div class="card"><div class="card-top"><span>{pill(it.get("status", ""))}{new}</span>{src}</div>'
             f'<div class="card-title">{esc(it.get("title"))}</div>'
             f'<div class="card-detail">{esc(it.get("detail"))}</div></div>')
 
@@ -105,7 +107,12 @@ def header(icon, title, summary=""):
 def sources_note(data):
     srcs, failed = data.get("sources", []), data.get("failed") or []
     label = f"{len(srcs)} sources" + (f" · couldn't read {len(failed)}" if failed else "")
+    errs = list(dict.fromkeys(data.get("errors") or []))
+    if errs and not srcs:
+        st.warning("Search failed: " + errs[0][:300])
     with st.expander(label):
+        for e in errs[:3]:
+            st.markdown(f"⚠️ {e[:300]}")
         for i, s in enumerate(srcs, 1):
             st.markdown(f"{i}. [{s['title']}]({s['url']})")
         for f in failed:
@@ -166,9 +173,30 @@ with st.sidebar:
     st.markdown("### Your idea")
     biz = st.text_input("What are you opening?", "cafe")
     hoods = st.text_input("Neighborhoods you're considering", "Ballard, Fremont")
-    st.markdown('<div class="hint">Information from public sources, not legal or '
-                'financial advice. Vendors shown are search results, not endorsements.</div>',
+    st.markdown("### Your Anthropic API key")
+    st.text_input("Anthropic API key", type="password", key="anthropic_key",
+                  placeholder="sk-ant-...", label_visibility="collapsed",
+                  help="Used only for your session to call Claude (Sonnet). "
+                       "Never stored or logged.")
+    st.markdown('<div class="hint">Get a key at console.anthropic.com. '
+                'Information from public sources, not legal or financial advice. '
+                'Vendors shown are search results, not endorsements.</div>',
                 unsafe_allow_html=True)
+
+# Keys: the user's Anthropic key is per session; the Tavily key is a server secret.
+scout.set_api_key(st.session_state.get("anthropic_key"))
+if not os.environ.get("TAVILY_API_KEY"):
+    try:
+        os.environ["TAVILY_API_KEY"] = st.secrets["TAVILY_API_KEY"]
+    except Exception:
+        pass
+if not os.environ.get("TAVILY_API_KEY"):
+    st.error("The server has no TAVILY_API_KEY. Add it to Streamlit secrets or .env.")
+    st.stop()
+if not scout.has_api_key():
+    st.info("Paste your Anthropic API key in the sidebar to start. "
+            "It stays in your browser session and is never stored.")
+    st.stop()
 
 plan_tab, open_tab = st.tabs(["① Plan it — is this a good idea?",
                               "② Open it — who to hire and what to file"])
@@ -188,9 +216,26 @@ with plan_tab:
         for h in hood_list:
             jobs[f"hood:{h}"] = (scout.neighborhood, (biz, h))
         with st.spinner("Searching the live web with Tavily..."):
-            st.session_state["plan"] = scout.run_parallel(jobs)
+            new_res = scout.run_parallel(jobs)
+        old = st.session_state.get("plan")
+        if old:  # re-run: mark what wasn't in the previous run
+            for k, d in new_res.items():
+                seen = {i.get("title") for i in (old.get(k) or {}).get("items", [])}
+                for it in d.get("items", []):
+                    it["new"] = it.get("title") not in seen
+        st.session_state["plan"] = new_res
     res = st.session_state.get("plan")
     if res:
+        allitems = [i for d in res.values() for i in d.get("items", [])]
+        stats = [("sources read", sum(len(d.get("sources", [])) for d in res.values())),
+                 ("programs open now", len([i for i in res.get("money", {}).get("items", [])
+                                            if i.get("status") == "Open"])),
+                 ("competitors found", len([i for i in res.get("competition", {}).get("items", [])
+                                            if i.get("status") == "Competitor"])),
+                 ("new since last run", len([i for i in allitems if i.get("new")]))]
+        st.markdown('<div class="chips">' + "".join(
+            f'<span class="chip" style="background:#3B2A20"><b>{n}</b> {esc(l)}</span>'
+            for l, n in stats) + "</div>", unsafe_allow_html=True)
         cards("💵", "What it costs & what you can earn", res["costs"])
         hood_keys = [k for k in res if k.startswith("hood:")]
         if hood_keys:

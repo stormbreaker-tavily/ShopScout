@@ -1,8 +1,11 @@
 """
 Shopfront Scout engine: Tavily REST API (search + extract) -> Claude -> cited JSON items.
 
-Env vars: ANTHROPIC_API_KEY, TAVILY_API_KEY
+Keys: TAVILY_API_KEY comes from the server environment / Streamlit secrets.
+The Anthropic key is supplied per user via set_api_key() (kept per session, never stored);
+ANTHROPIC_API_KEY in the environment is only a local-development fallback.
 """
+import contextvars
 import json
 import os
 import re
@@ -12,32 +15,42 @@ import anthropic
 import requests
 
 TAVILY_URL = "https://api.tavily.com"
-MODEL = os.environ.get("SCOUT_MODEL", "claude-sonnet-5-5")
+MODEL = "claude-sonnet-5-5"  # Sonnet always, no override
 
 GOV = ["seattle.gov", "kingcounty.gov", "dor.wa.gov", "bls.wa.gov", "sos.wa.gov",
        "lni.wa.gov", "commerce.wa.gov", "sba.gov", "irs.gov", "wa.gov"]
 VET_OFFICIAL = ["lni.wa.gov", "sos.wa.gov", "atg.wa.gov", "dor.wa.gov", "bbb.org"]
 
-_claude = None
+# Per-session Anthropic key. A ContextVar (not a global) so concurrent Streamlit
+# sessions on one server never see each other's key.
+_api_key = contextvars.ContextVar("anthropic_api_key", default=None)
+
+
+def set_api_key(key):
+    _api_key.set((key or "").strip() or None)
+
+
+def has_api_key():
+    return bool(_api_key.get() or os.environ.get("ANTHROPIC_API_KEY"))
 
 
 def claude():
-    global _claude
-    if _claude is None:
-        _claude = anthropic.Anthropic()
-    return _claude
+    return anthropic.Anthropic(api_key=_api_key.get() or os.environ.get("ANTHROPIC_API_KEY"))
 
 
 # ---------------------------------------------------------------- Tavily REST
 def _post(endpoint, payload, timeout=40):
+    key = os.environ.get("TAVILY_API_KEY")
+    if not key:
+        raise RuntimeError("TAVILY_API_KEY is not set")
     r = requests.post(
         f"{TAVILY_URL}/{endpoint}",
-        headers={"Authorization": f"Bearer {os.environ['TAVILY_API_KEY']}",
-                 "Content-Type": "application/json"},
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         json=payload,
         timeout=timeout,
     )
-    r.raise_for_status()
+    if not r.ok:  # keep Tavily's own explanation (bad key, bad parameter, quota)
+        raise RuntimeError(f"Tavily HTTP {r.status_code}: {r.text[:200]}")
     return r.json()
 
 
@@ -55,6 +68,12 @@ def tavily_search(query, domains=None, time_range=None, topic="general",
     try:
         return _post("search", payload).get("results", [])
     except Exception as e:
+        if exact:  # exact_match isn't in the SDK reference; fall back to a plain search
+            payload.pop("exact_match", None)
+            try:
+                return _post("search", payload).get("results", [])
+            except Exception as e2:
+                e = e2
         return [{"_error": f"search failed for '{query}': {e}"}]
 
 
@@ -154,10 +173,18 @@ def ask(task, statuses, sources, max_items=6):
             break
     data.setdefault("summary", "")
     data.setdefault("items", [])
+    # Citation guard: an item must cite a source we actually fetched. The only item
+    # allowed without a link is an explicit "No record found".
+    kept = []
     for it in data["items"]:
         n = it.get("source")
         if isinstance(n, int) and 1 <= n <= len(sources):
             it["url"] = sources[n - 1]["url"]
+            kept.append(it)
+        elif it.get("status") == "No record found":
+            kept.append(it)
+    data["dropped"] = len(data["items"]) - len(kept)
+    data["items"] = kept
     return data
 
 
@@ -331,7 +358,9 @@ def vet_partner(name, role, website="", city="Seattle"):
 def run_parallel(jobs):
     """jobs = {label: (fn, args)} -> {label: result}"""
     with ThreadPoolExecutor(max_workers=len(jobs) or 1) as ex:
-        futs = {k: ex.submit(fn, *args) for k, (fn, args) in jobs.items()}
+        # each worker runs in a copy of this session's context so it sees the user's key
+        futs = {k: ex.submit(contextvars.copy_context().run, fn, *args)
+                for k, (fn, args) in jobs.items()}
         out = {}
         for k, f in futs.items():
             try:

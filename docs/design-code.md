@@ -24,30 +24,20 @@ The code blocks from [design.md](design.md), collected in one place, word for wo
 
 ## 2. Architecture and file layout (design doc §4)
 
+The app is Streamlit-only. There is no FastAPI server and no HTTP API layer.
+
 ```
-Browser (static HTML/JS, no build step)
-   │  POST /api/brief {profile}        ──►  returns brief_id
-   │  GET  /api/brief/{id}/events (SSE) ◄── section_started / finding / section_done / summary / done
-   │  POST /api/brief/{id}/recheck      ──►  new run diffed against the saved snapshot
+Streamlit app (app.py): sidebar (idea + user's Anthropic key), tabs, cards
+   │  [Research my idea] / [Check again]  ──►  scout.run_parallel(jobs), diffed against the last run
    ▼
-FastAPI (Python 3.13, uvicorn)
-   ├── orchestrator.py   runs the 4 section pipelines with asyncio.gather, streams events
-   ├── sections/
-   │    ├── money.py        Tavily search (.gov + SBA, last month) → extract → Claude → Program[]
-   │    ├── compliance.py   verified rule registry + live extract of fee pages → Claude → Requirement[]
-   │    ├── competitors.py  search/extract each competitor's menu → Claude → CompetitorSnapshot[]
-   │    └── supply.py       news search per supply + FDA/USDA recall search → Claude → Alert[]
-   ├── services/
-   │    ├── tavily.py       AsyncTavilyClient wrapper, disk cache, credit counter
-   │    ├── claude.py       Anthropic client wrapper: parse() into Pydantic, fallbacks, retries
-   │    └── citations.py    citation guard: every finding's URL must be one we actually fetched
-   ├── monitor.py         snapshot store + diff (from the tavily-monitor format already built)
-   └── schemas.py         Pydantic models, shared by everything (the contract)
-data/
-   ├── registry/seattle_restaurant.json   verified requirements and fees (from our research)
-   ├── fixtures/demo_indian_capitol_hill.json   a recorded full run, for offline demo mode
-   ├── cache/      Tavily responses (git-ignored)
-   └── snapshots/  saved briefs for change detection (git-ignored)
+scout.py (Python, called directly by Streamlit)
+   ├── tavily_search / tavily_extract   Tavily REST (key from server env or Streamlit secrets)
+   ├── gather() → ask() → section()     search + extract → Claude Sonnet → cited JSON items
+   ├── citation guard in ask()          an item without a fetched source URL is dropped
+   └── per-section functions            startup_costs, money_available, local_competition,
+                                        legal_overview, compliance_checklist, vet_partner, ...
+Keys: TAVILY_API_KEY = server secret · Anthropic key = pasted by each user, session only
+Model: claude-sonnet-5-5 always
 ```
 
 ## 3. Data contract: `schemas.py` (design doc §6)
@@ -83,16 +73,6 @@ class Summary(BaseModel):
     fees_to_open_usd: float; permit_timeline: str; open_programs: int; alerts: int; conflicts: int; first_step: str
 ```
 
-## 4. Server-sent events (design doc §6)
+## 4. Section results
 
-Each event has a name and JSON data:
-
-```
-section_started {section}
-progress {section, message}
-finding {section, finding}
-section_done {section, stats}
-summary {summary}
-error {section, message}
-done {brief_id}
-```
+Each section returns `{summary, items: [{title, detail, status, url, new?}], sources, failed, errors, dropped}`. There are no SSE events: Streamlit re-renders from `st.session_state` when a run finishes.
